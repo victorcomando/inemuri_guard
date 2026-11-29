@@ -79,17 +79,15 @@
                 <category android:name="android.intent.category.DEFAULT"/>
             </intent-filter>
         </activity>
-        <!-- 見張りを続けるための常駐サービス。
-             型に camera と microphone を両方書いているのは、瞼検知(カメラ)と
-             寝息検知(マイク)のどちらを使っていても止まらないようにするため。
-             ⚠️ Android 14 以降、camera 型のサービスは「アプリが画面に出ている間」
-             にしか開始できない。開始は必ずユーザーが「検知を開始」を押した
-             その場で行うこと。バックグラウンドから起こそうとすると失敗する。 -->
-        <!-- 自前の見張りサービス。Camera2 を Service 側で開くことで、
-             Activity のライフサイクルから外れて背面でも動き続ける。 -->
+        <!-- Keep the selected sensor active when the app goes into the background. -->
         <service
             android:name=".EyeService"
-            android:foregroundServiceType="camera|microphone"
+            android:foregroundServiceType="camera"
+            android:exported="false"
+            android:stopWithTask="true"/>
+        <service
+            android:name=".BreathingService"
+            android:foregroundServiceType="microphone"
             android:exported="false"
             android:stopWithTask="true"/>
 

@@ -95,6 +95,16 @@ class EyePlugin(private val context: Context, messenger: BinaryMessenger) {
                     context.stopService(Intent(context, EyeService::class.java))
                     result.success(true)
                 }
+                "startBreathing" -> {
+                    val intent = Intent(context, BreathingService::class.java)
+                        .putExtra(BreathingService.EXTRA_TEXT, call.argument<String>("text"))
+                    ContextCompat.startForegroundService(context, intent)
+                    result.success(true)
+                }
+                "stopBreathing" -> {
+                    context.stopService(Intent(context, BreathingService::class.java))
+                    result.success(true)
+                }
                 "isRunning" -> result.success(EyeService.isRunning)
                 else -> result.notImplemented()
             }

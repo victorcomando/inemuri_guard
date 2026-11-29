@@ -5,6 +5,7 @@
     <string name="monitor_foreground">画面を開いています</string>
     <string name="monitor_channel">見張り中</string>
     <string name="monitor_description">検知を続けているあいだ表示されます。</string>
+    <string name="camera_background_failed">バックグラウンドでカメラ監視を開始できませんでした</string>
     <string name="camera_permission_missing">カメラの許可がありません</string>
     <string name="camera_not_found">使えるカメラが見つかりません</string>
     <string name="camera_in_use">カメラが他のアプリに使われました</string>

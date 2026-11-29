@@ -5,6 +5,7 @@
     <string name="monitor_foreground">Aplicativo aberto</string>
     <string name="monitor_channel">Monitoramento</string>
     <string name="monitor_description">Exibido enquanto a detecção está em execução.</string>
+    <string name="camera_background_failed">Não foi possível iniciar o monitoramento da câmera em segundo plano</string>
     <string name="camera_permission_missing">Permissão da câmera não concedida</string>
     <string name="camera_not_found">Nenhuma câmera disponível encontrada</string>
     <string name="camera_in_use">Outro aplicativo está usando a câmera</string>

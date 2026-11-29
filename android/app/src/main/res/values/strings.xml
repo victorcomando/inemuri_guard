@@ -5,6 +5,7 @@
     <string name="monitor_foreground">App is open</string>
     <string name="monitor_channel">Monitoring</string>
     <string name="monitor_description">Shown while detection is running.</string>
+    <string name="camera_background_failed">Could not start background camera monitoring</string>
     <string name="camera_permission_missing">Camera permission is missing</string>
     <string name="camera_not_found">No usable camera found</string>
     <string name="camera_in_use">Another app is using the camera</string>
