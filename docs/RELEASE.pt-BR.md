@@ -1,4 +1,4 @@
-# v1.9.1-ptbr.1 — idioma automático e português brasileiro
+# v1.9.1 — detecção automática de idioma
 
 - Português, inglês ou japonês conforme as preferências do aparelho; inglês
   quando nenhum idioma for compatível.

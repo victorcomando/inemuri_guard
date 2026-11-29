@@ -34,7 +34,7 @@ de emergência nem adapta serviços externos ao Brasil.
 
 ## APK
 
-Versão: `1.9.1+15`. Tag: `v1.9.1-ptbr.1`.
+Versão: `1.9.1+15`. Tag: `v1.9.1`.
 Identificador Android: `io.github.victorcomando.inemuri_guard`.
 Pode coexistir com o original, com configurações próprias.
 

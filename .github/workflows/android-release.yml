@@ -2,7 +2,7 @@ name: Android release
 
 on:
   push:
-    tags: ['v*-ptbr.*']
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -63,10 +63,10 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.9.1-ptbr.1' }}
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.9.1' }}
         run: |
           gh release create "$RELEASE_TAG" dist/* \
             --target "$GITHUB_SHA" \
-            --title 'v1.9.1-ptbr.1 — idioma automático e português brasileiro' \
+            --title 'v1.9.1 — detecção automática de idioma' \
             --notes-file docs/RELEASE.pt-BR.md \
             --prerelease
