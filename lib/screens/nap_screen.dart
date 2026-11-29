@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_language.dart';
 
 import '../services/nap_timer_service.dart';
 import '../services/sleep_log_service.dart';
@@ -12,11 +13,11 @@ import '../widgets/ring_timer.dart';
 /// What each nap length did in Brooks & Lack (2006) — the study that compared
 /// 5 / 10 / 20 / 30-minute naps against a no-nap control in the same subjects.
 /// Shown per-preset so the choice is informed rather than arbitrary.
-const _napEvidence = {
-  5: '効果はごくわずか',
-  10: '直後から効く',
-  20: '効果は約35分後',
-  30: '寝ぼけが出やすい',
+Map<int, String> _napEvidence(AppLocalizations l10n) => {
+  5: l10n.napFiveEvidence,
+  10: l10n.napTenEvidence,
+  20: l10n.napTwentyEvidence,
+  30: l10n.napThirtyEvidence,
 };
 
 class NapScreen extends StatefulWidget {
@@ -40,7 +41,7 @@ class _NapScreenState extends State<NapScreen> {
       final minutes = nap.minutes;
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         final crossedLine = await stats.bumpNap(minutes);
-        await sleepLog.add(SleepEventType.nap, note: '$minutes分');
+        await sleepLog.add(SleepEventType.nap, note: '$minutes');
         if (context.mounted) {
           _showNapAnimalReveal(context, minutes);
         }
@@ -58,6 +59,7 @@ class _NapScreenState extends State<NapScreen> {
 
     final nearEnd = nap.phase == NapPhase.running && nap.fraction <= 0.1;
     final ringColor = nearEnd ? c.accentAlert : c.accentNap;
+    final evidence = _napEvidence(context.l10n);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(20),
@@ -72,12 +74,12 @@ class _NapScreenState extends State<NapScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'パワーナップタイマー',
+                    context.l10n.napPowerTitle,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '眠気を我慢するより短く区切って眠るほうが、日中の眠気と作業成績が回復しやすいと報告されています。',
+                    context.l10n.napPowerHint,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 20),
@@ -109,10 +111,10 @@ class _NapScreenState extends State<NapScreen> {
                               ),
                               Text(
                                 nap.phase == NapPhase.done
-                                    ? '起きる時間です'
+                                    ? context.l10n.napWakeTime
                                     : (nap.phase == NapPhase.running
-                                          ? '残り時間'
-                                          : '仮眠時間'),
+                                          ? context.l10n.timeRemaining
+                                          : context.l10n.napLength),
                                 style: Theme.of(context).textTheme.bodyMedium,
                               ),
                             ],
@@ -125,7 +127,7 @@ class _NapScreenState extends State<NapScreen> {
                   for (final m in NapTimerService.presets)
                     _NapPresetRow(
                       minutes: m,
-                      evidence: _napEvidence[m] ?? '',
+                      evidence: evidence[m] ?? '',
                       recommended: m == NapTimerService.recommendedMinutes,
                       selected:
                           nap.minutes == m && nap.phase != NapPhase.running,
@@ -150,7 +152,7 @@ class _NapScreenState extends State<NapScreen> {
                               : () {
                                   nap.start();
                                 },
-                          child: const Text('仮眠を開始'),
+                          child: Text(context.l10n.napStart),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -169,7 +171,7 @@ class _NapScreenState extends State<NapScreen> {
                                   nap.cancel();
                                 }
                               : null,
-                          child: const Text('キャンセル'),
+                          child: Text(context.l10n.cancelAction),
                         ),
                       ),
                     ],
@@ -225,7 +227,7 @@ class _NapPresetRow extends StatelessWidget {
                   SizedBox(
                     width: 46,
                     child: Text(
-                      '$minutes分',
+                      context.l10n.shortMinutes(minutes),
                       style: TextStyle(
                         fontFamily: 'monospace',
                         fontWeight: FontWeight.bold,
@@ -260,7 +262,7 @@ class _NapPresetRow extends StatelessWidget {
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
-                        'おすすめ',
+                        context.l10n.recommended,
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.bold,
@@ -304,18 +306,18 @@ class _EvidenceCard extends StatelessWidget {
               children: [
                 Icon(Icons.science_outlined, size: 18, color: c.accentGood),
                 const SizedBox(width: 6),
-                Text('根拠にした研究', style: Theme.of(context).textTheme.titleMedium),
+                Expanded(
+                  child: Text(
+                    context.l10n.napResearch,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 12),
             _Finding(
-              title: '10分がもっとも効率が良かった',
-              body:
-                  '5・10・20・30分の仮眠を同じ参加者で比較した実験では、10分の仮眠だけが'
-                  '起きた直後から眠気・疲労感・認知課題の成績すべてで改善を示し、'
-                  'その効果は最大155分続きました。5分では効果がほとんど確認されず、'
-                  '20分では効果が出るまで約35分かかり、30分では起床直後に'
-                  '一時的な能力低下（睡眠慣性＝寝ぼけ）が見られました。',
+              title: context.l10n.napTenBestTitle,
+              body: context.l10n.napTenBestBody,
               source:
                   'Brooks A, Lack L. "A Brief Afternoon Nap Following Nocturnal '
                   'Sleep Restriction: Which Nap Duration is Most Recuperative?" '
@@ -323,11 +325,8 @@ class _EvidenceCard extends StatelessWidget {
             ),
             Divider(height: 26, color: c.border),
             _Finding(
-              title: '長い仮眠ほど「寝ぼけ」が残りやすい',
-              body:
-                  '起床直後に判断力や反応が一時的に落ちる睡眠慣性は、深い睡眠段階に'
-                  '入ってから起きるほど強く出ます。仕事の合間に取る仮眠を短く'
-                  '区切るのは、この寝ぼけを避けるためです。',
+              title: context.l10n.napLongTitle,
+              body: context.l10n.napLongBody,
               source:
                   'Hilditch CJ, McHill AW. "Sleep inertia: current insights." '
                   'Nature and Science of Sleep. 2019;11:155-165.',
@@ -341,11 +340,7 @@ class _EvidenceCard extends StatelessWidget {
                 border: Border.all(color: c.border),
               ),
               child: Text(
-                '注意：これらは少人数の健康な成人を対象にした実験結果で、'
-                '効果の出かたには個人差があります。仮眠は睡眠不足の代わりにはならず、'
-                '夜の睡眠時間を削る理由にはできません。'
-                '日中の強い眠気が続く場合は、睡眠時無呼吸症候群などが隠れていることも'
-                'あるため医療機関にご相談ください。',
+                context.l10n.napResearchDisclaimer,
                 style: body?.copyWith(fontSize: 12),
               ),
             ),
@@ -403,22 +398,29 @@ class _NapAnimal {
   const _NapAnimal(this.emoji, this.name, this.comment);
 }
 
-const _napAnimals = {
-  5: _NapAnimal('🐹', 'ハムスター', 'ちょこっと仮眠、おつかれさま'),
-  10: _NapAnimal('🐿️', 'リス', 'ちょうどいい長さ！'),
-  20: _NapAnimal('🦦', 'カワウソ', 'そろそろ効いてくるよ'),
-  30: _NapAnimal('🐨', 'コアラ', 'ちょっと寝ぼけるかも'),
+Map<int, _NapAnimal> _napAnimals(AppLocalizations l10n) => {
+  5: _NapAnimal('🐹', l10n.napHamster, l10n.napHamsterMessage),
+  10: _NapAnimal('🐿️', l10n.napSquirrel, l10n.napSquirrelMessage),
+  20: _NapAnimal('🦦', l10n.napOtter, l10n.napOtterMessage),
+  30: _NapAnimal('🐨', l10n.napKoala, l10n.napKoalaMessage),
 };
 
 /// Small, non-blocking reveal after every nap — just for fun, not a feature
 /// anyone depends on.
 void _showNapAnimalReveal(BuildContext context, int minutes) {
   final animal =
-      _napAnimals[minutes] ?? const _NapAnimal('😴', 'いきもの', 'おつかれさま');
+      _napAnimals(context.l10n)[minutes] ??
+      _NapAnimal(
+        '😴',
+        context.l10n.napGenericAnimal,
+        context.l10n.napGenericMessage,
+      );
   ScaffoldMessenger.of(context).clearSnackBars();
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
-      content: Text('${animal.emoji} ${animal.name}登場！ ${animal.comment}'),
+      content: Text(
+        context.l10n.napAnimalReveal(animal.emoji, animal.name, animal.comment),
+      ),
       duration: const Duration(seconds: 3),
       behavior: SnackBarBehavior.floating,
     ),
@@ -436,20 +438,12 @@ void _showShortSleeperEasterEgg(BuildContext context) {
   showDialog(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('🦄 クイヤより'),
-      content: const Text(
-        '今日の仮眠、合計30分こえたね。\n\n'
-        '（ちなみに自分は『ガキの使い』のクイズで松本人志さんがとっさに作った、'
-        '実在しない架空の動物です。しっぽはあるけど9が嫌いなだけで他に特技はありません）\n\n'
-        '本題：「1日30分睡眠」のショートスリーパー系チャレンジは、体質が特殊な'
-        'ごく一部の人の話で、医学的に誰でも真似できるものじゃないよ。\n\n'
-        'このアプリは「起きるための仮眠」用。寝不足を仮眠だけで帳消しにしようとせず、'
-        '夜はちゃんと寝てね。',
-      ),
+      title: Text(context.l10n.napEasterEggTitle),
+      content: Text(context.l10n.napEasterEggBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('了解'),
+          child: Text(context.l10n.gotIt),
         ),
       ],
     ),

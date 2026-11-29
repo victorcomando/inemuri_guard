@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:vibration/vibration.dart';
+import '../l10n/app_language.dart';
 
 import '../services/alarm_service.dart';
 import '../services/pomodoro_service.dart';
@@ -50,8 +51,8 @@ class _PomodoroCardState extends State<PomodoroCard> {
       SnackBar(
         content: Text(
           finished == PomoPhase.work
-              ? '作業時間が終わりました。休憩に入りましょう。'
-              : '休憩が終わりました。次の作業へ。',
+              ? context.l10n.pomodoroWorkEndedMessage
+              : context.l10n.pomodoroBreakEndedMessage,
         ),
       ),
     );
@@ -65,11 +66,17 @@ class _PomodoroCardState extends State<PomodoroCard> {
     final ringColor = work ? c.accentAlert : c.accentNap;
 
     final String phaseLabel = switch (pomo.phase) {
-      PomoPhase.idle => '「開始」で作業を始めます',
-      PomoPhase.work => pomo.isPaused ? '一時停止中' : '作業中',
-      PomoPhase.breakTime => pomo.isPaused ? '一時停止中' : '休憩中',
-      PomoPhase.workDone => '作業が終わりました。「開始」で休憩へ',
-      PomoPhase.breakDone => '休憩が終わりました。「開始」で次の作業へ',
+      PomoPhase.idle => context.l10n.pomodoroIdle,
+      PomoPhase.work =>
+        pomo.isPaused
+            ? context.l10n.pomodoroPaused
+            : context.l10n.pomodoroWorking,
+      PomoPhase.breakTime =>
+        pomo.isPaused
+            ? context.l10n.pomodoroPaused
+            : context.l10n.pomodoroOnBreak,
+      PomoPhase.workDone => context.l10n.pomodoroWorkDone,
+      PomoPhase.breakDone => context.l10n.pomodoroBreakDone,
     };
 
     return Card(
@@ -79,11 +86,13 @@ class _PomodoroCardState extends State<PomodoroCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('ポモドーロ', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.pomodoro,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '作業と休憩を区切ると集中が続き、眠気の波にも気づきやすくなります。'
-              '区間が終わるたびに合図します。次の区間は自分で始めてください。',
+              context.l10n.pomodoroHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 18),
@@ -116,7 +125,7 @@ class _PomodoroCardState extends State<PomodoroCard> {
                         ),
                         if (pomo.round > 0)
                           Text(
-                            '${pomo.round}回目',
+                            context.l10n.pomodoroRound(pomo.round),
                             style: Theme.of(context).textTheme.bodyMedium,
                           ),
                       ],
@@ -146,7 +155,7 @@ class _PomodoroCardState extends State<PomodoroCard> {
                     onPressed: (pomo.isRunning || pomo.isPaused)
                         ? null
                         : () => pomo.start(),
-                    child: const Text('開始'),
+                    child: Text(context.l10n.startAction),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -158,7 +167,11 @@ class _PomodoroCardState extends State<PomodoroCard> {
                     onPressed: pomo.isRunning
                         ? () => pomo.pause()
                         : (pomo.isPaused ? () => pomo.resume() : null),
-                    child: Text(pomo.isPaused ? '再開' : '一時停止'),
+                    child: Text(
+                      pomo.isPaused
+                          ? context.l10n.resumeAction
+                          : context.l10n.pauseAction,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -170,40 +183,39 @@ class _PomodoroCardState extends State<PomodoroCard> {
                     onPressed: pomo.phase == PomoPhase.idle
                         ? null
                         : () => pomo.reset(),
-                    child: const Text('リセット'),
+                    child: Text(context.l10n.resetAction),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 18),
             RangeSliderRow(
-              title: '作業',
+              title: context.l10n.pomodoroWork,
               value: pomo.workMinutes,
               min: PomodoroService.minWork,
               max: PomodoroService.maxWork,
               step: 5,
-              unit: '分',
-              minLabel: '短く',
-              maxLabel: '長く',
+              unit: context.l10n.minuteUnit,
+              minLabel: context.l10n.shorter,
+              maxLabel: context.l10n.longer,
               color: c.accentAlert,
               onChanged: (v) => pomo.setWorkMinutes(v),
             ),
             const SizedBox(height: 8),
             RangeSliderRow(
-              title: '休憩',
+              title: context.l10n.pomodoroBreak,
               value: pomo.breakMinutes,
               min: PomodoroService.minBreak,
               max: PomodoroService.maxBreak,
-              unit: '分',
-              minLabel: '短く',
-              maxLabel: '長く',
+              unit: context.l10n.minuteUnit,
+              minLabel: context.l10n.shorter,
+              maxLabel: context.l10n.longer,
               color: c.accentNap,
               onChanged: (v) => pomo.setBreakMinutes(v),
             ),
             const SizedBox(height: 10),
             Text(
-              '他のアプリを開いている間に区間が終わったときは、通知で知らせます。'
-              '省電力の仕組みで数分遅れることがあります。',
+              context.l10n.pomodoroNotificationHint,
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium?.copyWith(fontSize: 12, color: c.textDim),

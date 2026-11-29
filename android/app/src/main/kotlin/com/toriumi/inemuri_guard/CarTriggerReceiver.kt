@@ -53,10 +53,12 @@ class CarTriggerReceiver : BroadcastReceiver() {
         fun ensureChannel(context: Context) {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
             val nm = context.getSystemService(NotificationManager::class.java)
-            if (nm.getNotificationChannel(CHANNEL_ID) != null) return
             nm.createNotificationChannel(
-                NotificationChannel(CHANNEL_ID, "車に乗ったら始める", NotificationManager.IMPORTANCE_HIGH).apply {
-                    description = "車の Bluetooth につながった・運転を検知したときに、見張りを始めるための通知"
+                NotificationChannel(
+                    CHANNEL_ID, context.getString(R.string.car_start_channel),
+                    NotificationManager.IMPORTANCE_HIGH
+                ).apply {
+                    description = context.getString(R.string.car_start_channel_description)
                     setSound(null, null)
                     enableVibration(true)
                 }
@@ -84,8 +86,8 @@ class CarTriggerReceiver : BroadcastReceiver() {
             )
             val n = Notification.Builder(context, CHANNEL_ID)
                 .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                .setContentTitle("車に乗りましたか？")
-                .setContentText("タップで居眠りの見張りを始めます（$why）")
+                .setContentTitle(context.getString(R.string.car_start_title))
+                .setContentText(context.getString(R.string.car_start_body, why))
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setPriority(Notification.PRIORITY_HIGH)
                 .setAutoCancel(true)
@@ -127,15 +129,15 @@ class CarTriggerReceiver : BroadcastReceiver() {
             }
             // 動作確認用（adb shell am broadcast -a com.stop.sleeping.TEST_BOARD -n com.stop.sleeping/.CarTriggerReceiver）。
             // 通知を出す／消すだけで、他に何もしないので開けておいてよい。
-            "com.stop.sleeping.TEST_BOARD" -> onBoarded(context, "テスト")
-            "com.stop.sleeping.TEST_LEFT" -> onLeft(context, "テスト")
+            "com.stop.sleeping.TEST_BOARD" -> onBoarded(context, context.getString(R.string.car_start_reason_test))
+            "com.stop.sleeping.TEST_LEFT" -> onLeft(context, context.getString(R.string.car_start_reason_test))
             else -> {
                 // 身体活動認識（乗り物に乗った／降りた）。PendingIntent 経由で届く。
                 val result = ActivityTransitionResult.extractResult(intent) ?: return
                 val latest = result.transitionEvents.lastOrNull() ?: return
                 if (latest.activityType != DetectedActivity.IN_VEHICLE) return
-                if (latest.transitionType == ActivityTransition.ACTIVITY_TRANSITION_ENTER) onBoarded(context, "運転を検知")
-                else onLeft(context, "運転を検知")
+                if (latest.transitionType == ActivityTransition.ACTIVITY_TRANSITION_ENTER) onBoarded(context, context.getString(R.string.car_start_reason_driving))
+                else onLeft(context, context.getString(R.string.car_start_reason_driving))
             }
         }
     }

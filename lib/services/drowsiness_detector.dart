@@ -297,7 +297,6 @@ class DrowsinessDetector extends ChangeNotifier {
       // 前面にいるこの瞬間に前景化しておく必要がある。
       backgroundFailure = null;
       await NativeEye.start(
-        holder: 'eye',
         notificationText: AppLanguage.current.running,
         useBackCamera: useBackCamera,
         onFailed: (message) {
@@ -365,7 +364,7 @@ class DrowsinessDetector extends ChangeNotifier {
     faceTarget.reset();
     _eyesClosedSince = _eyesOpenSince = null;
     openFor = Duration.zero;
-    await NativeEye.stop('eye');
+    await NativeEye.stop();
     await ScreenWake.release(_wakeKey);
     _eyeAlarm = false;
     _postureAlarm = false;

@@ -54,7 +54,7 @@ class EyePlugin(private val context: Context, messenger: BinaryMessenger) {
         method.setMethodCallHandler { call, result ->
             when (call.method) {
                 "start" -> {
-                    val text = call.argument<String>("text") ?: "動作中"
+                    val text = call.argument<String>("text") ?: context.getString(R.string.monitor_running)
                     val i = Intent(context, EyeService::class.java).apply {
                         action = EyeService.ACTION_START
                         putExtra(EyeService.EXTRA_TEXT, text)
@@ -93,6 +93,16 @@ class EyePlugin(private val context: Context, messenger: BinaryMessenger) {
                 }
                 "stop" -> {
                     context.stopService(Intent(context, EyeService::class.java))
+                    result.success(true)
+                }
+                "startBreathing" -> {
+                    val intent = Intent(context, BreathingService::class.java)
+                        .putExtra(BreathingService.EXTRA_TEXT, call.argument<String>("text"))
+                    ContextCompat.startForegroundService(context, intent)
+                    result.success(true)
+                }
+                "stopBreathing" -> {
+                    context.stopService(Intent(context, BreathingService::class.java))
                     result.success(true)
                 }
                 "isRunning" -> result.success(EyeService.isRunning)

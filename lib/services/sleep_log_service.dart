@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/app_language.dart';
+
 enum SleepEventType {
   /// The camera/mic sensors raised the alarm.
   detected,
@@ -17,10 +19,10 @@ enum SleepEventType {
 }
 
 extension SleepEventTypeX on SleepEventType {
-  String get label => switch (this) {
-    SleepEventType.detected => 'アプリが検知',
-    SleepEventType.pointedOut => '人から指摘された',
-    SleepEventType.nap => '計画仮眠',
+  String label(AppLocalizations l10n) => switch (this) {
+    SleepEventType.detected => l10n.logDetected,
+    SleepEventType.pointedOut => l10n.logReported,
+    SleepEventType.nap => l10n.logPlannedNap,
   };
 
   String get storageKey => name;
@@ -31,12 +33,42 @@ extension SleepEventTypeX on SleepEventType {
   );
 }
 
+enum DetectionReason {
+  eyes,
+  posture,
+  breathing;
+
+  /// Preserve notes written by earlier builds and localize them on display.
+  static String display(String reason, AppLocalizations l10n) =>
+      switch (reason) {
+        'eyes' || '目の開閉' => l10n.loggedEyeClosure,
+        'posture' || '姿勢の傾き' => l10n.loggedHeadTilt,
+        'breathing' || '寝息のような音' => l10n.loggedBreathing,
+        _ => reason,
+      };
+}
+
 class SleepEvent {
   final DateTime time;
   final SleepEventType type;
   final String? note;
 
   SleepEvent({required this.time, required this.type, this.note});
+
+  String displayLabel(AppLocalizations l10n) {
+    final label = type.label(l10n);
+    final stored = note;
+    if (stored == null) return label;
+    final minutes = type == SleepEventType.nap
+        ? int.tryParse(stored.replaceFirst(RegExp(r'分$'), ''))
+        : null;
+    final detail = switch (type) {
+      SleepEventType.detected => DetectionReason.display(stored, l10n),
+      SleepEventType.nap when minutes != null => l10n.shortMinutes(minutes),
+      _ => stored,
+    };
+    return l10n.logEventWithDetail(label, detail);
+  }
 
   Map<String, dynamic> toJson() => {
     't': time.toIso8601String(),

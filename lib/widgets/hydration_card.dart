@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_language.dart';
 
 import '../services/hydration_service.dart';
 import '../theme/app_theme.dart';
@@ -17,13 +18,14 @@ class HydrationCard extends StatelessWidget {
     final h = context.watch<HydrationService>();
     final next = h.nextAt;
 
-    String two(int n) => n.toString().padLeft(2, '0');
     String nextText() {
       if (!h.enabled) return '';
-      if (next == null) return '時間帯の設定を見直してください（開始が終了より前になっているか）。';
-      final sameDay =
-          next.day == DateTime.now().day && next.month == DateTime.now().month;
-      return '次は ${sameDay ? '' : '明日 '}${two(next.hour)}:${two(next.minute)} ごろ';
+      if (next == null) return context.l10n.hydrationInvalidHours;
+      final sameDay = DateUtils.isSameDay(next, DateTime.now());
+      return context.l10n.hydrationNext(
+        TimeOfDay.fromDateTime(next).format(context),
+        sameDay ? '' : context.l10n.hydrationTomorrow,
+      );
     }
 
     return Card(
@@ -33,11 +35,13 @@ class HydrationCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('水分補給', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.hydration,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '軽い脱水は眠気とだるさを強めます。決めた間隔で「一口」をすすめる'
-              '通知を出します。アプリを閉じていても届きます。',
+              context.l10n.hydrationHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 6),
@@ -45,21 +49,27 @@ class HydrationCard extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               value: h.enabled,
               onChanged: (v) => h.setEnabled(v),
-              title: const Text('水分補給を知らせる'),
+              title: Text(context.l10n.hydrationToggle),
               subtitle: Text(
                 nextText(),
                 style: TextStyle(fontSize: 12, color: c.textDim),
               ),
             ),
             const SizedBox(height: 6),
-            Text('間隔', style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              context.l10n.intervalLabel,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 6),
             SizedBox(
               width: double.infinity,
               child: SegmentedButton<int>(
                 segments: [
                   for (final m in HydrationService.intervals)
-                    ButtonSegment(value: m, label: Text('$m分')),
+                    ButtonSegment(
+                      value: m,
+                      label: Text(context.l10n.shortMinutes(m)),
+                    ),
                 ],
                 selected: {h.intervalMinutes},
                 showSelectedIcon: false,
@@ -69,7 +79,10 @@ class HydrationCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 14),
-            Text('知らせる時間帯', style: Theme.of(context).textTheme.bodyMedium),
+            Text(
+              context.l10n.hydrationHours,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
             const SizedBox(height: 6),
             Row(
               children: [
@@ -95,9 +108,7 @@ class HydrationCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              '時刻はおおよそです。省電力の仕組みで数分遅れることがあり、'
-              'メーカーの省電力設定によっては届かないこともあります。'
-              '届かないときは、このアプリの電池の最適化を外してみてください。',
+              context.l10n.hydrationTimingHint,
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium?.copyWith(fontSize: 12, color: c.textDim),
@@ -123,6 +134,7 @@ class _HourDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return DropdownButtonFormField<int>(
       initialValue: value,
+      isExpanded: true,
       decoration: const InputDecoration(
         isDense: true,
         border: OutlineInputBorder(),
@@ -130,7 +142,7 @@ class _HourDropdown extends StatelessWidget {
       ),
       items: [
         for (var hr = 0; hr < 24; hr++)
-          DropdownMenuItem(value: hr, child: Text('$hr時')),
+          DropdownMenuItem(value: hr, child: Text(context.l10n.hourOfDay(hr))),
       ],
       onChanged: enabled ? (v) => v == null ? null : onChanged(v) : null,
     );

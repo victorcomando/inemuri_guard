@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/app_language.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -21,11 +22,6 @@ class NativeEye {
   static StreamSubscription? _sub;
   static bool _running = false;
   static bool get isRunning => _running;
-
-  /// サービスを必要としている機能。瞼(カメラ)と寝息(マイク)は別々に
-  /// 開始・停止できるので、片方を止めたときにもう片方の背面動作まで
-  /// 巻き添えで止まらないよう、保持者を数える。
-  static final Set<String> _holders = {};
 
   /// native 経路が使えるか。Android 以外では常に false。
   static bool get isSupported =>
@@ -57,18 +53,15 @@ class NativeEye {
   /// 目の開き具合が届くたびに呼ばれる。
   /// [face] が false のときは顔が映っていない（離席と睡眠は区別できないので、
   /// 呼び出し側で鳴らさない判断をすること）。
-  /// [holder] はこのサービスを必要としている機能の名前（'eye' / 'breath'）。
   /// [onReading] は瞼の値が要る側だけ渡す。
   static Future<void> start({
-    required String holder,
-    String notificationText = '動作中',
+    String? notificationText,
     bool useBackCamera = false,
     void Function(bool face, double? left, double? right)? onReading,
     void Function(double pitch, double yaw, double roll)? onPose,
     void Function(String message)? onFailed,
   }) async {
     if (!isSupported) return;
-    _holders.add(holder);
     if (_running) {
       if (onReading != null) _attach(onReading, onPose, onFailed);
       return;
@@ -76,7 +69,7 @@ class NativeEye {
     try {
       if (onReading != null) _attach(onReading, onPose, onFailed);
       await _method.invokeMethod('start', {
-        'text': notificationText,
+        'text': notificationText ?? AppLanguage.current.running,
         'back': useBackCamera,
       });
       _running = true;
@@ -84,7 +77,7 @@ class NativeEye {
       // 権限が無い・前面にいない等。前面にいる間は Flutter 側のカメラで
       // 動くので、ここで落とさない。
       debugPrint('NativeEye could not start: $e');
-      await stop(holder);
+      await stop();
     }
   }
 
@@ -116,20 +109,12 @@ class NativeEye {
         }
       },
       onError: (Object err) {
-        onFailed?.call('カメラ入力が停止しました');
+        onFailed?.call(AppLanguage.current.cameraStreamStopped);
       },
     );
   }
 
-  static Future<void> stop(String holder) async {
-    _holders.remove(holder);
-    if (holder == 'eye') {
-      await _sub?.cancel();
-      _sub = null;
-      await release();
-    }
-    // まだ誰かが使っているなら、サービスは落とさない。
-    if (_holders.isNotEmpty) return;
+  static Future<void> stop() async {
     await _sub?.cancel();
     _sub = null;
     if (!isSupported) {
@@ -142,5 +127,23 @@ class NativeEye {
       debugPrint('NativeEye could not stop: $e');
     }
     _running = false;
+  }
+
+  static Future<void> startBreathing(String notificationText) async {
+    if (!isSupported) return;
+    try {
+      await _method.invokeMethod('startBreathing', {'text': notificationText});
+    } catch (e) {
+      debugPrint('Could not start background microphone monitoring: $e');
+    }
+  }
+
+  static Future<void> stopBreathing() async {
+    if (!isSupported) return;
+    try {
+      await _method.invokeMethod('stopBreathing');
+    } catch (e) {
+      debugPrint('Could not stop background microphone monitoring: $e');
+    }
   }
 }

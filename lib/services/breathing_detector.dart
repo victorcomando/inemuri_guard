@@ -56,7 +56,7 @@ class BreathingDetector extends ChangeNotifier {
     _healthTimer?.cancel();
     _sub?.cancel();
     _sub = null;
-    unawaited(NativeEye.stop('breath'));
+    unawaited(NativeEye.stopBreathing());
     _samples.clear();
     _regularSince = null;
     regularFor = Duration.zero;
@@ -89,10 +89,8 @@ class BreathingDetector extends ChangeNotifier {
         onError: (Object _) => noteInputFailure(),
         onDone: noteInputFailure,
       );
-      // マイクだけで使う人もいる。前景サービスが無いと背面で AudioRecord が
-      // 止められるので、こちらでもサービスを掴んでおく（保持者は数えている
-      // ので、瞼検知を止めてもこちらの背面動作は生き残る）。
-      await NativeEye.start(holder: 'breath');
+      // Keep recording in the background even when the camera is stopped.
+      await NativeEye.startBreathing(AppLanguage.current.running);
       if (state != MicState.starting) return;
       state = MicState.listening;
       _lastReadingAt = clock();
@@ -111,7 +109,7 @@ class BreathingDetector extends ChangeNotifier {
     state = MicState.idle;
     _healthTimer?.cancel();
     failure = null;
-    await NativeEye.stop('breath');
+    await NativeEye.stopBreathing();
     await _sub?.cancel();
     _sub = null;
     _meter = null;

@@ -5,6 +5,7 @@
     <string name="monitor_foreground">画面を開いています</string>
     <string name="monitor_channel">見張り中</string>
     <string name="monitor_description">検知を続けているあいだ表示されます。</string>
+    <string name="camera_background_failed">バックグラウンドでカメラ監視を開始できませんでした</string>
     <string name="camera_permission_missing">カメラの許可がありません</string>
     <string name="camera_not_found">使えるカメラが見つかりません</string>
     <string name="camera_in_use">カメラが他のアプリに使われました</string>
@@ -13,4 +14,10 @@
     <string name="camera_capture_failed">カメラの撮影を開始できませんでした</string>
     <string name="camera_config_failed">カメラを構成できませんでした</string>
     <string name="settings_open_failed">設定を開けませんでした</string>
+    <string name="car_start_channel">車に乗ったら始める</string>
+    <string name="car_start_channel_description">車の Bluetooth につながった・運転を検知したときに、見張りを始めるための通知</string>
+    <string name="car_start_title">車に乗りましたか？</string>
+    <string name="car_start_body">タップで居眠りの見張りを始めます（%1$s）</string>
+    <string name="car_start_reason_driving">運転を検知</string>
+    <string name="car_start_reason_test">テスト</string>
 </resources>

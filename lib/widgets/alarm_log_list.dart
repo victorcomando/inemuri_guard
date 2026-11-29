@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_language.dart';
 
 import '../services/stats_service.dart';
+import '../services/sleep_log_service.dart';
 import '../theme/app_theme.dart';
 
 /// 今日の検知の一覧。記録タブに置く。
@@ -18,7 +20,10 @@ class AlarmLogList extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const Divider(height: 24),
-        Text('検知履歴', style: Theme.of(context).textTheme.bodyMedium),
+        Text(
+          context.l10n.detectionHistory,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         const SizedBox(height: 4),
         for (final entry in stats.log)
           Container(
@@ -31,7 +36,7 @@ class AlarmLogList extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    entry.text,
+                    DetectionReason.display(entry.text, context.l10n),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),

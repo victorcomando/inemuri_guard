@@ -5,6 +5,7 @@
     <string name="monitor_foreground">App is open</string>
     <string name="monitor_channel">Monitoring</string>
     <string name="monitor_description">Shown while detection is running.</string>
+    <string name="camera_background_failed">Could not start background camera monitoring</string>
     <string name="camera_permission_missing">Camera permission is missing</string>
     <string name="camera_not_found">No usable camera found</string>
     <string name="camera_in_use">Another app is using the camera</string>
@@ -13,4 +14,10 @@
     <string name="camera_capture_failed">Could not start camera capture</string>
     <string name="camera_config_failed">Could not configure the camera</string>
     <string name="settings_open_failed">Could not open settings</string>
+    <string name="car_start_channel">Start monitoring in the car</string>
+    <string name="car_start_channel_description">Alerts when car Bluetooth connects or a vehicle trip is detected.</string>
+    <string name="car_start_title">Are you in the car?</string>
+    <string name="car_start_body">Tap to start drowsiness monitoring (%1$s).</string>
+    <string name="car_start_reason_driving">Driving detected</string>
+    <string name="car_start_reason_test">Test</string>
 </resources>

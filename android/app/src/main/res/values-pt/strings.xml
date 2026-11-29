@@ -5,6 +5,7 @@
     <string name="monitor_foreground">Aplicativo aberto</string>
     <string name="monitor_channel">Monitoramento</string>
     <string name="monitor_description">Exibido enquanto a detecção está em execução.</string>
+    <string name="camera_background_failed">Não foi possível iniciar o monitoramento da câmera em segundo plano</string>
     <string name="camera_permission_missing">Permissão da câmera não concedida</string>
     <string name="camera_not_found">Nenhuma câmera disponível encontrada</string>
     <string name="camera_in_use">Outro aplicativo está usando a câmera</string>
@@ -13,4 +14,10 @@
     <string name="camera_capture_failed">Não foi possível iniciar a captura da câmera</string>
     <string name="camera_config_failed">Não foi possível configurar a câmera</string>
     <string name="settings_open_failed">Não foi possível abrir as configurações</string>
+    <string name="car_start_channel">Iniciar monitoramento no carro</string>
+    <string name="car_start_channel_description">Avisos ao conectar ao Bluetooth do carro ou detectar um trajeto.</string>
+    <string name="car_start_title">Você está no carro?</string>
+    <string name="car_start_body">Toque para iniciar o monitoramento de sonolência (%1$s).</string>
+    <string name="car_start_reason_driving">Direção detectada</string>
+    <string name="car_start_reason_test">Teste</string>
 </resources>
