@@ -180,6 +180,8 @@ void main() {
             .onPressed,
         isNull,
       );
+      await tester.drag(find.byType(ListView), const Offset(0, 3000));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.byKey(const Key('watch-toggle')), 200);
       await tester.pumpAndSettle();
       await tester.tap(find.text(l.startMonitoring));
@@ -207,6 +209,8 @@ void main() {
       await tester.tap(find.text(l.reconnectCamera));
       await tester.pumpAndSettle();
       expect(detector.inputStalled, false);
+      await tester.drag(find.byType(ListView), const Offset(0, 3000));
+      await tester.pumpAndSettle();
       await tester.scrollUntilVisible(find.byKey(const Key('watch-toggle')), 200);
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
