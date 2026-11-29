@@ -911,12 +911,6 @@ abstract class AppLocalizations {
   /// **'Closed {seconds}s'**
   String closedDuration(String seconds);
 
-  /// No description provided for @nudgeReason.
-  ///
-  /// In en, this message translates to:
-  /// **'A notification arrived from {app}'**
-  String nudgeReason(String app);
-
   /// No description provided for @durationSeconds.
   ///
   /// In en, this message translates to:

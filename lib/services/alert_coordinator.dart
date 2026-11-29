@@ -5,7 +5,7 @@ import 'drowsiness_detector.dart';
 import 'breathing_detector.dart';
 import 'nap_timer_service.dart';
 
-enum AlertSource { eyes, posture, breathing, nap, nudge }
+enum AlertSource { eyes, posture, breathing, nap }
 
 /// One arbiter owns alarm output, independently of mounted screens.
 /// Each source is withdrawn independently; a lower priority source cannot
@@ -56,18 +56,12 @@ class AlertCoordinator extends ChangeNotifier {
   Set<AlertSource> get active => Set.unmodifiable(_active);
   bool get isAlarming => _active.isNotEmpty;
   bool restAdvice = false;
-  String? _nudge;
   String? get reason => _reason;
   String? _reason;
   String? outputFailure;
   bool _scheduled = false, _disposed = false, _applying = false;
   bool _lookAway = false;
   String? _applied;
-
-  void requestNudge(String app) {
-    _nudge = AppLanguage.current.nudgeReason(app);
-    _schedule();
-  }
 
   void dismissRestAdvice() {
     restAdvice = false;
@@ -84,7 +78,6 @@ class AlertCoordinator extends ChangeNotifier {
         nap.cancel();
       }
     }
-    _nudge = null;
     _schedule();
   }
 
@@ -103,7 +96,6 @@ class AlertCoordinator extends ChangeNotifier {
       if (detector.postureAlarm) AlertSource.posture,
       if (breathing.alarmFiring) AlertSource.breathing,
       if (nap.phase == NapPhase.done) AlertSource.nap,
-      if (_nudge != null) AlertSource.nudge,
     };
     final drowsy = next.any(
       (s) =>
@@ -149,7 +141,6 @@ class AlertCoordinator extends ChangeNotifier {
       AlertSource.posture => AppLanguage.current.headTiltReason,
       AlertSource.breathing => AppLanguage.current.breathingReason,
       AlertSource.nap => AppLanguage.current.napReason,
-      AlertSource.nudge => _nudge,
       null => null,
     };
     final reasonChanged = reason != _reason;

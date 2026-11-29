@@ -16,7 +16,7 @@ agendadas e nomes de canais existentes podem exigir reiniciar o aplicativo.
 
 ## Tradução
 
-- Todos os 241 textos extraídos para os catálogos do upstream: preparação,
+- Os textos extraídos para os catálogos do upstream: preparação,
   termos resumidos, navegação, monitoramento, sensibilidade, alertas,
   notificações e recursos experimentais de câmera veicular/caminhada.
 - Nome do aplicativo, atalho rápido, notificação do serviço e erros da câmera
@@ -34,7 +34,7 @@ de emergência nem adapta serviços externos ao Brasil.
 
 ## APK
 
-Versão: `1.9.1+15`. Tag: `v1.9.1`.
+Versão: `1.9.2+16`. Tag: `v1.9.2`.
 Identificador Android: `io.github.victorcomando.inemuri_guard`.
 Pode coexistir com o original, com configurações próprias.
 

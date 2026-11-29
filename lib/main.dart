@@ -18,7 +18,6 @@ import 'services/drowsiness_detector.dart';
 import 'services/hydration_service.dart';
 import 'services/nap_timer_service.dart';
 import 'services/notification_service.dart';
-import 'services/nudge_service.dart';
 import 'services/pomodoro_service.dart';
 import 'services/purchase_service.dart';
 import 'services/sleep_log_service.dart';
@@ -54,7 +53,6 @@ Future<void> main() async {
     });
   }
 
-  final nudge = NudgeService();
   // 車に乗ったら始める（Bluetooth／運転検知）。保存値を読んで購読を張る。
   final car = CarTrigger();
   await car.load();
@@ -74,7 +72,6 @@ Future<void> main() async {
       sleepTime: sleepTime,
       pomodoro: pomodoro,
       hydration: hydration,
-      nudge: nudge,
       car: car,
       adService: adService,
       notifications: notifications,
@@ -88,7 +85,6 @@ class InemuriGuardApp extends StatelessWidget {
   final SleepTimeLogService sleepTime;
   final PomodoroService pomodoro;
   final HydrationService hydration;
-  final NudgeService nudge;
   final CarTrigger car;
   final AdService adService;
   final NotificationService notifications;
@@ -99,7 +95,6 @@ class InemuriGuardApp extends StatelessWidget {
     required this.sleepTime,
     required this.pomodoro,
     required this.hydration,
-    required this.nudge,
     required this.car,
     required this.adService,
     required this.notifications,
@@ -115,7 +110,6 @@ class InemuriGuardApp extends StatelessWidget {
         ChangeNotifierProvider.value(value: sleepTime),
         ChangeNotifierProvider.value(value: pomodoro),
         ChangeNotifierProvider.value(value: hydration),
-        ChangeNotifierProvider.value(value: nudge),
         ChangeNotifierProvider.value(value: car),
         ChangeNotifierProvider.value(value: adService),
         Provider.value(value: notifications),
@@ -133,7 +127,7 @@ class InemuriGuardApp extends StatelessWidget {
                 ? context.read<AlarmService>().stop()
                 : context.read<AlarmService>().start(reason: reason),
             onEpisode: (source) {
-              if (source == AlertSource.nap || source == AlertSource.nudge) {
+              if (source == AlertSource.nap) {
                 return;
               }
               final text = switch (source) {

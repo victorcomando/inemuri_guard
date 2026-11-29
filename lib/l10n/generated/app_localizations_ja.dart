@@ -433,11 +433,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String nudgeReason(String app) {
-    return '$app の通知が届きました';
-  }
-
-  @override
   String durationSeconds(int seconds) {
     return '$seconds秒';
   }

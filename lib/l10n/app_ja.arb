@@ -135,7 +135,6 @@
   "pomodoroStatus": "{phase} {time}",
   "eyeReading": "目 {state} {percent}%",
   "closedDuration": "閉じて {seconds}s",
-  "nudgeReason": "{app} の通知が届きました",
   "durationSeconds": "{seconds}秒",
   "sliderEndpoint": "{value}（{label}）",
   "workPhase": "作業中",
