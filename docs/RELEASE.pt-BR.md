@@ -1,18 +1,17 @@
-# v1.9.1 — detecção automática de idioma
+# Alerta de Sonolência v1.9.2
 
-- Português, inglês ou japonês conforme as preferências do aparelho; inglês
-  quando nenhum idioma for compatível.
-- 241 textos traduzidos para português brasileiro.
-- Nome, atalho rápido, serviço e erros da câmera traduzidos no Android.
-- Comandos de voz em português, com seleção de `pt-BR` no reconhecedor e na voz
-  dos avisos de trânsito.
-- Identificador próprio para instalar junto do aplicativo original.
+- Removido o recurso que lia notificações de outros aplicativos para disparar
+  alertas. Essa declaração no APK anterior acionava o bloqueio antifraude do
+  Google Play Protect na instalação pelo navegador.
+- Os alertas de sonolência, o timer de cochilo e as notificações do próprio
+  aplicativo continuam disponíveis.
+- A interface continua selecionando português, inglês ou japonês conforme as
+  preferências do aparelho.
 
-**Limitações:** as telas que usam textos fixos em japonês no projeto original
-continuam pendentes. APK de avaliação com assinatura de desenvolvimento, sem
-validação em aparelho físico. Não é uma versão oficial do autor original nem
-uma publicação no Google Play. Outra chave em versões futuras pode exigir
-reinstalação e apagar os dados locais.
+Baixe `inemuri-guard-1.9.2.apk`. O arquivo `.sha256` permite conferir sua
+integridade.
 
-Baixe `inemuri-guard-1.9.1-ptbr.apk`. O arquivo `.sha256` permite conferir sua
-integridade. Detalhes em `docs/FORK.pt-BR.md` no repositório.
+O APK é uma versão de avaliação com assinatura de desenvolvimento. Uma chave
+diferente pode exigir reinstalação caso uma versão anterior esteja instalada,
+com perda dos dados locais. A instalação com Play Protect em aparelho físico
+ainda precisa ser validada.
