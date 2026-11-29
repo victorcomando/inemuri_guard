@@ -1,3 +1,4 @@
+// Modified by victorcomando: use Brazilian Portuguese for localized road speech.
 import 'dart:async';
 
 import 'package:camera/camera.dart';
@@ -81,7 +82,11 @@ class RoadAssist extends ChangeNotifier {
       } else {
         await _det.load();
       }
-      await _tts.setLanguage(lang == 'ja' ? 'ja-JP' : 'en-US');
+      await _tts.setLanguage(switch (lang) {
+        'ja' => 'ja-JP',
+        'pt' => 'pt-BR',
+        _ => 'en-US',
+      });
       await _tts.setSpeechRate(0.55);
       _accel = accelerometerEventStream().listen((e) {
         _gx = e.x;

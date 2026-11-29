@@ -1,3 +1,4 @@
+// Modified by victorcomando: resolve Portuguese from device language preferences.
 import 'package:flutter/material.dart';
 
 import 'generated/app_localizations.dart';
@@ -9,8 +10,10 @@ export 'generated/app_localizations.dart';
 class AppLanguage {
   static Locale resolve(List<Locale> locales) {
     for (final locale in locales) {
-      if (locale.languageCode == 'ja' || locale.languageCode == 'en') {
-        return Locale(locale.languageCode);
+      for (final supported in AppLocalizations.supportedLocales) {
+        if (supported.languageCode == locale.languageCode) {
+          return supported;
+        }
       }
     }
     return const Locale('en');

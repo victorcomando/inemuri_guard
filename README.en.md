@@ -1,9 +1,36 @@
 # Drowsiness Guard (居眠りガード)
 
-An Android app that **watches your eyelids and head posture through the camera and wakes you when signs of drowsiness persist** — on a desk or on the passenger seat.
-Nothing leaves your device. When it rings, open your eyes, say a word, or press a button.
+> Modified by victorcomando: this fork adds automatic Brazilian Portuguese
+> localization and Android build/release automation. The original app is by
+> [Studio Toriumi](https://github.com/toriumib/inemuri_guard). It is distributed
+> under the original Apache-2.0 license; [LICENSE](LICENSE) and [NOTICE](NOTICE)
+> are preserved. This is an independent fork, not an official upstream release.
 
-[日本語 README](README.md) · [Google Play](https://play.google.com/store/apps/details?id=com.stop.sleeping) · [Web version](https://inemuri.toriumis.com/app/) ([repo](https://github.com/toriumib/inemuri-web)) · [Terms](https://inemuri.toriumis.com/en/terms/) · [Privacy](https://inemuri.toriumis.com/app/privacy/) (Japanese)
+## Changes in this fork
+
+- Follows the device's preferred languages: Portuguese, English or Japanese;
+  English is used if none is supported.
+- Adds Brazilian Portuguese for all 241 existing localization entries and native
+  Android app/service/camera messages. Other Portuguese regions use these texts.
+- Adds Portuguese voice-stop commands such as “pare” and “acordei”, plus Portuguese
+  recognition and road-warning speech when the device supports them.
+- Uses `io.github.victorcomando.inemuri_guard` so it can coexist with the original.
+- Provides an Android workflow that checks code, runs tests, builds an APK and
+  publishes tagged prereleases with checksums.
+
+Some upstream screens still contain hard-coded Japanese text, including parts
+of Settings, History, Habits, Nap and purchases. Localization is partial. Full
+terms remain in English and the privacy policy in Japanese. Device testing is
+still required. Evaluation APKs use development signing unless a private signing
+configuration is provided; a later signing-key change can require reinstalling
+and losing local data. See [Portuguese fork notes](docs/FORK.pt-BR.md).
+
+## Original application
+
+An Android app that **watches your eyelids and head posture through the camera and wakes you when signs of drowsiness persist** — on a desk or on the passenger seat.
+Monitoring frames are processed on your device. When it rings, open your eyes, say a word, or press a button. Optional services can use the network; see Privacy below.
+
+[Japanese README](README.ja.md) · [Google Play](https://play.google.com/store/apps/details?id=com.stop.sleeping) · [Web version](https://inemuri.toriumis.com/app/) ([repo](https://github.com/toriumib/inemuri-web)) · [Terms](https://inemuri.toriumis.com/en/terms/) · [Privacy](https://inemuri.toriumis.com/app/privacy/) (Japanese)
 
 Licensed under **Apache-2.0** ([LICENSE](LICENSE)). Made by Studio Toriumi.
 
@@ -46,7 +73,7 @@ There is exactly **one** judgment, in Dart (`DrowsinessDetector`). Both camera p
 
 ## Build
 
-Flutter 3.35+. After `flutter pub get`:
+The release workflow pins Flutter 3.38.10 (Dart 3.10.9). After `flutter pub get`:
 
 ```bash
 flutter test                              # judgment tests, no camera needed
@@ -76,7 +103,7 @@ This app **does not diagnose**. The "consider seeing a doctor" card only suggest
 
 ## Privacy
 
-Camera frames and audio are processed on the device and never sent or recorded. "Stop by voice" uses the device's speech recognition (Google), so audio while the alarm rings may be processed by that service (can be turned off). Logs live in `shared_preferences` and expire after ~90 days.
+Monitoring camera frames and breathing sounds are processed on the device without saving recordings. The optional dashcam records video locally when explicitly started. “Stop by voice” uses the device's speech-recognition provider, which may process audio remotely. Speed-limit alerts send an approximate map area to OpenStreetMap; advertising and purchase services also use the network. These features can be controlled in the app. Logs live in `shared_preferences` and expire after about 90 days.
 
 ## Contributing
 
@@ -88,4 +115,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) and [docs/CHA
 
 ## Experimental smartphone road assistance
 
-The dashcam now offers an opt-in warning for pedestrians, cyclists and motorcyclists ahead. Detection runs on device, with sound, vibration and Japanese/English speech. Full-frame inference may miss distant vehicles more often than the usual center crop. This is a presence warning, not collision prediction or automatic braking/steering. See [setup, limitations and validation](docs/smartphone-adas.md) (Japanese).
+The dashcam now offers an opt-in warning for pedestrians, cyclists and motorcyclists ahead. Detection runs on device, with sound, vibration and Japanese/English/Portuguese speech. Full-frame inference may miss distant vehicles more often than the usual center crop. This is a presence warning, not collision prediction or automatic braking/steering. See [setup, limitations and validation](docs/smartphone-adas.md) (Japanese).

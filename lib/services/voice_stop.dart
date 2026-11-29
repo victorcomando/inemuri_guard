@@ -1,3 +1,4 @@
+// Modified by victorcomando: add Portuguese commands and recognizer locale selection.
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -66,7 +67,9 @@ class VoiceStop extends ChangeNotifier {
     final normalized = heard.toLowerCase().replaceAll('’', "'");
     final japanese = normalized.replaceAll(RegExp(r'\s+'), '');
     return words.any(japanese.contains) ||
-        RegExp(r"\b(stop|i'm\s+awake|i\s+am\s+awake)\b").hasMatch(normalized);
+        RegExp(
+          r"\b(stop|i'm\s+awake|i\s+am\s+awake|pare|parar|acordei|estou\s+acordad[oa]|t[oô]\s+acordad[oa])\b",
+        ).hasMatch(normalized);
   }
 
   /// Preserve the recognizer's locale ID, including its regional variant.
@@ -77,8 +80,9 @@ class VoiceStop extends ChangeNotifier {
     String? systemLocale,
   ) {
     String normalized(String value) => value.replaceAll('_', '-').toLowerCase();
+    final languageCode = normalized(language).split('-').first;
     final matching = available
-        .where((id) => normalized(id).split('-').first == language)
+        .where((id) => normalized(id).split('-').first == languageCode)
         .toList();
     if (matching.isEmpty) return null;
     for (final id in matching) {
@@ -86,7 +90,11 @@ class VoiceStop extends ChangeNotifier {
         return id;
       }
     }
-    final preferred = language == 'ja' ? 'ja-jp' : 'en-us';
+    final preferred = switch (languageCode) {
+      'ja' => 'ja-jp',
+      'pt' => 'pt-br',
+      _ => 'en-us',
+    };
     return matching.firstWhere(
       (id) => normalized(id) == preferred,
       orElse: () => matching.first,

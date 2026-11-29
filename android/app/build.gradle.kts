@@ -1,3 +1,4 @@
+// Modified by victorcomando: separate Android identity for this localized fork.
 import java.util.Properties
 
 plugins {
@@ -42,9 +43,8 @@ android {
     }
 
     defaultConfig {
-        // Play Console 側で先に登録されたパッケージ名に合わせる。
-        // namespace はそのまま(コードの Kotlin パッケージとは無関係)。
-        applicationId = "com.stop.sleeping"
+        // Separate identity so this fork can coexist with the upstream app.
+        applicationId = "io.github.victorcomando.inemuri_guard"
         // AdMob のアプリ ID。android/admob.properties（git 管理外）に appId= があればそれ、
         // 無ければ Google の公開サンプル ID（フォークしたビルドが本番枠を使わないように）。
         manifestPlaceholders["admobAppId"] = admobAppId

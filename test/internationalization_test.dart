@@ -1,5 +1,7 @@
+// Modified by victorcomando: cover Portuguese and language changes without losing setup.
 import 'dart:io';
 import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,9 +56,8 @@ Widget localized(Widget home, {double textScale = 1}) => MaterialApp(
   localeListResolutionCallback: (locales, _) =>
       AppLanguage.resolve(locales ?? []),
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(
-      context,
-    ).copyWith(textScaler: TextScaler.linear(textScale)),
+    data: MediaQuery.of(context)
+        .copyWith(textScaler: TextScaler.linear(textScale)),
     child: child!,
   ),
   home: home,
@@ -82,10 +83,30 @@ void main() {
       );
       expect(AppLanguage.resolve([const Locale('fr')]), const Locale('en'));
       expect(AppLanguage.resolve([]), const Locale('en'));
+      expect(
+        AppLanguage.resolve([const Locale('pt', 'BR')]),
+        const Locale('pt'),
+      );
+      expect(
+        AppLanguage.resolve([const Locale('pt', 'PT')]),
+        const Locale('pt'),
+      );
+      expect(
+        AppLanguage.resolve([const Locale('es'), const Locale('pt', 'BR')]),
+        const Locale('pt'),
+      );
+      expect(
+        AppLanguage.resolve([const Locale('en'), const Locale('pt', 'BR')]),
+        const Locale('en'),
+      );
+      expect(
+        AppLanguage.resolve([const Locale('pt', 'BR'), const Locale('ja')]),
+        const Locale('pt'),
+      );
     },
   );
 
-  for (final code in ['ja', 'en']) {
+  for (final code in ['ja', 'en', 'pt']) {
     testWidgets('$code terms are readable and agreement remains explicit', (
       tester,
     ) async {
@@ -104,110 +125,111 @@ void main() {
     });
   }
 
-  testWidgets('English first use, sound check, input recovery and stop', (
-    tester,
-  ) async {
-    tester.binding.platformDispatcher.localesTestValue = const [
-      Locale('en', 'GB'),
-    ];
-    await tester.binding.setSurfaceSize(const Size(390, 844));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          DeviceReadiness.channel,
-          (_) async => {'alarmVolume': 4, 'notifications': true},
-        );
-    final stats = StatsService();
-    await stats.load();
-    final detector = _Detector();
-    final alarm = _Alarm();
-    final breathing = BreathingDetector();
-    final nap = NapTimerService();
-    final device = DeviceReadiness();
-    final alerts = AlertCoordinator(
-      detector: detector,
-      breathing: breathing,
-      nap: nap,
-      applyAlarm: (_) async {},
-    );
-    final boundary = GlobalKey();
-    await tester.pumpWidget(
-      MultiProvider(
-        providers: [
-          ChangeNotifierProvider.value(value: stats),
-          ChangeNotifierProvider<DrowsinessDetector>.value(value: detector),
-          ChangeNotifierProvider<AlarmService>.value(value: alarm),
-          ChangeNotifierProvider.value(value: breathing),
-          ChangeNotifierProvider.value(value: alerts),
-          ChangeNotifierProvider.value(value: device),
-        ],
-        child: RepaintBoundary(
-          key: boundary,
-          child: localized(
-            const Scaffold(body: SafeArea(child: DetectScreen())),
+  for (final code in ['en', 'pt']) {
+    testWidgets('$code first use, sound check, input recovery and stop', (
+      tester,
+    ) async {
+      tester.binding.platformDispatcher.localesTestValue = [Locale(code)];
+      final l = AppLanguage.current;
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            DeviceReadiness.channel,
+            (_) async => {'alarmVolume': 4, 'notifications': true},
+          );
+      final stats = StatsService();
+      await stats.load();
+      final detector = _Detector();
+      final alarm = _Alarm();
+      final breathing = BreathingDetector();
+      final nap = NapTimerService();
+      final device = DeviceReadiness();
+      final alerts = AlertCoordinator(
+        detector: detector,
+        breathing: breathing,
+        nap: nap,
+        applyAlarm: (_) async {},
+      );
+      final boundary = GlobalKey();
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider.value(value: stats),
+            ChangeNotifierProvider<DrowsinessDetector>.value(value: detector),
+            ChangeNotifierProvider<AlarmService>.value(value: alarm),
+            ChangeNotifierProvider.value(value: breathing),
+            ChangeNotifierProvider.value(value: alerts),
+            ChangeNotifierProvider.value(value: device),
+          ],
+          child: RepaintBoundary(
+            key: boundary,
+            child: localized(
+              const Scaffold(body: SafeArea(child: DetectScreen())),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(detector.state, DetectorState.idle);
-    expect(
-      tester
-          .widget<OutlinedButton>(
-            find.widgetWithText(OutlinedButton, 'Check the sound'),
-          )
-          .onPressed,
-      isNull,
-    );
-    await tester.ensureVisible(find.byKey(const Key('watch-toggle')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Start monitoring'));
-    await tester.pumpAndSettle();
-    expect(find.text('Stop monitoring'), findsOneWidget);
-    // 一覧が長いと先頭のカードは描画範囲の外に出るので、先頭へ戻す。
-    await tester.drag(find.byType(ListView), const Offset(0, 3000));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Check the sound'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Check the sound'));
-    await tester.pumpAndSettle();
-    expect(alarm.previews, 1);
-    expect(stats.setupCompleted, false);
-    await tester.tap(find.text('I heard it — finish setup'));
-    await tester.pumpAndSettle();
-    expect(stats.setupCompleted, true);
-    expect(find.text('Quick setup'), findsNothing);
-    detector.inputStalled = true;
-    detector.notifyListeners();
-    await tester.pumpAndSettle();
-    expect(find.text('Camera input stopped'), findsOneWidget);
-    await tester.ensureVisible(find.text('Reconnect camera'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Reconnect camera'));
-    await tester.pumpAndSettle();
-    expect(detector.inputStalled, false);
-    await tester.ensureVisible(find.byKey(const Key('watch-toggle')));
-    await tester.pumpAndSettle();
-    await tester.runAsync(() async {
-      final render =
-          boundary.currentContext!.findRenderObject() as RenderRepaintBoundary;
-      final image = await render.toImage(pixelRatio: 1);
-      final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await File(
-        'build/english-monitor-preview.png',
-      ).writeAsBytes(data!.buffer.asUint8List());
-      image.dispose();
+      );
+      await tester.pumpAndSettle();
+      expect(detector.state, DetectorState.idle);
+      expect(
+        tester
+            .widget<OutlinedButton>(
+              find.widgetWithText(OutlinedButton, l.checkSound),
+            )
+            .onPressed,
+        isNull,
+      );
+      await tester.scrollUntilVisible(find.byKey(const Key('watch-toggle')), 200);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.startMonitoring));
+      await tester.pumpAndSettle();
+      expect(find.text(l.stopMonitoring), findsOneWidget);
+      // 一覧が長いと先頭のカードは描画範囲の外に出るので、先頭へ戻す。
+      await tester.drag(find.byType(ListView), const Offset(0, 3000));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(l.checkSound));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.checkSound));
+      await tester.pumpAndSettle();
+      expect(alarm.previews, 1);
+      expect(stats.setupCompleted, false);
+      await tester.tap(find.text(l.setupComplete));
+      await tester.pumpAndSettle();
+      expect(stats.setupCompleted, true);
+      expect(find.text(l.setupTitle), findsNothing);
+      detector.inputStalled = true;
+      detector.notifyListeners();
+      await tester.pumpAndSettle();
+      expect(find.text(l.cameraInputStopped), findsOneWidget);
+      await tester.ensureVisible(find.text(l.reconnectCamera));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l.reconnectCamera));
+      await tester.pumpAndSettle();
+      expect(detector.inputStalled, false);
+      await tester.scrollUntilVisible(find.byKey(const Key('watch-toggle')), 200);
+      await tester.pumpAndSettle();
+      await tester.runAsync(() async {
+        final render =
+            boundary.currentContext!.findRenderObject()
+                as RenderRepaintBoundary;
+        final image = await render.toImage(pixelRatio: 1);
+        final data = await image.toByteData(format: ui.ImageByteFormat.png);
+        await File('build/$code-monitor-preview.png')
+            .writeAsBytes(data!.buffer.asUint8List());
+        image.dispose();
+      });
+      await tester.tap(find.text(l.stopMonitoring));
+      await tester.pumpAndSettle();
+      expect(detector.state, DetectorState.idle);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+      alerts.dispose();
+      breathing.dispose();
+      nap.dispose();
+      device.dispose();
     });
-    await tester.tap(find.text('Stop monitoring'));
-    await tester.pumpAndSettle();
-    expect(detector.state, DetectorState.idle);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-    alerts.dispose();
-    breathing.dispose();
-    nap.dispose();
-    device.dispose();
-  });
+  }
 
   testWidgets('system language change retains first-use progress', (
     tester,
@@ -236,7 +258,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('I heard it — finish setup'), findsOneWidget);
     expect(detector.state, DetectorState.watching);
-    await tester.tap(find.text('I heard it — finish setup'));
+    tester.binding.platformDispatcher.localesTestValue = const [
+      Locale('pt', 'BR'),
+    ];
+    await tester.pumpAndSettle();
+    expect(find.text('Ouvi o som — concluir'), findsOneWidget);
+    expect(detector.state, DetectorState.watching);
+    await tester.tap(find.text('Ouvi o som — concluir'));
     await tester.pumpAndSettle();
     expect(stats.setupCompleted, true);
     expect(alarm.previews, 1);
@@ -306,5 +334,9 @@ void main() {
     final action = notifications.alarmNotificationDetails().actions!.single;
     expect(action.title, 'Stop');
     expect(action.id, NotificationService.stopActionId);
+    binding.platformDispatcher.localesTestValue = const [Locale('pt', 'BR')];
+    final portuguese = notifications.alarmNotificationDetails().actions!.single;
+    expect(portuguese.title, 'Parar');
+    expect(portuguese.id, NotificationService.stopActionId);
   });
 }

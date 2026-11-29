@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alerta de Sonolência</string>
+    <string name="monitor_running">Em execução</string>
+    <string name="monitor_foreground">Aplicativo aberto</string>
+    <string name="monitor_channel">Monitoramento</string>
+    <string name="monitor_description">Exibido enquanto a detecção está em execução.</string>
+    <string name="camera_permission_missing">Permissão da câmera não concedida</string>
+    <string name="camera_not_found">Nenhuma câmera disponível encontrada</string>
+    <string name="camera_in_use">Outro aplicativo está usando a câmera</string>
+    <string name="camera_error">Erro na câmera (%1$d)</string>
+    <string name="camera_open_failed">Não foi possível abrir a câmera</string>
+    <string name="camera_capture_failed">Não foi possível iniciar a captura da câmera</string>
+    <string name="camera_config_failed">Não foi possível configurar a câmera</string>
+    <string name="settings_open_failed">Não foi possível abrir as configurações</string>
+</resources>

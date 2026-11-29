@@ -1,5 +1,7 @@
+// Modified by victorcomando: cover Portuguese commands and speech SDK locale.
 import 'dart:async';
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -73,6 +75,29 @@ void main() {
       await VoiceStop.instance.stop();
     },
   );
+  test('Portuguese device sends pt_BR to the speech SDK', () async {
+    binding.platformDispatcher.localesTestValue = const [Locale('pt', 'BR')];
+    String? listenedLocale;
+    binding.defaultBinaryMessenger.setMockMethodCallHandler(speech, (
+      call,
+    ) async {
+      if (call.method == 'locales') {
+        return [
+          'pt_BR:Português Brasil',
+          'pt_PT:Português Portugal',
+          'en_US:English',
+        ];
+      }
+      if (call.method == 'listen') {
+        listenedLocale = (call.arguments as Map)['localeId'] as String?;
+      }
+      return true;
+    });
+    await VoiceStop.instance.start();
+    expect(listenedLocale, 'pt_BR');
+    expect(VoiceStop.instance.listening, true);
+    await VoiceStop.instance.stop();
+  });
   test('「起きた」「止めて」系は止める', () {
     for (final s in [
       '起きた',
@@ -83,6 +108,12 @@ void main() {
       'Stop it',
       'I’m awake',
       'I am awake',
+      'Pare, por favor',
+      'Pode parar',
+      'Acordei',
+      'Estou acordado',
+      'Estou acordada',
+      'Tô acordado',
       '大丈夫です',
     ]) {
       expect(VoiceStop.matches(s), isTrue, reason: s);
@@ -99,6 +130,9 @@ void main() {
       'busstop',
       'stopping',
       'awaken',
+      'parede',
+      'prepare',
+      'separar',
     ]) {
       expect(VoiceStop.matches(s), isFalse, reason: s);
     }
@@ -113,5 +147,12 @@ void main() {
     expect(VoiceStop.selectLocale(['ja-JP', 'en-US'], 'ja', 'ja_JP'), 'ja-JP');
     expect(VoiceStop.selectLocale(['ja_JP'], 'en', 'ja_JP'), isNull);
     expect(VoiceStop.selectLocale([], 'ja', null), isNull);
+    expect(
+      VoiceStop.selectLocale(['pt_PT', 'pt_BR', 'en_US'], 'pt', 'pt-BR'),
+      'pt_BR',
+    );
+    expect(VoiceStop.selectLocale(['pt_PT', 'pt_BR'], 'pt', 'fr_FR'), 'pt_BR');
+    expect(VoiceStop.selectLocale(['pt_PT', 'pt_BR'], 'pt', 'pt-PT'), 'pt_PT');
+    expect(VoiceStop.selectLocale(['en_US'], 'pt', 'pt_BR'), isNull);
   });
 }

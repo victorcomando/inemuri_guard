@@ -1,5 +1,7 @@
+# Modified by victorcomando: mark generated translations as modified fork files.
 arb-dir: lib/l10n
 template-arb-file: app_en.arb
 output-localization-file: app_localizations.dart
 output-dir: lib/l10n/generated
 nullable-getter: false
+header: "// Modified by victorcomando: generated for the Portuguese localization fork."
