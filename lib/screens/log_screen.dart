@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_language.dart';
 
 import '../models/sleep_symptoms.dart';
 import '../services/sleep_log_service.dart';
@@ -63,11 +64,13 @@ class _RecordCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('居眠りを記録', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.logDrowsiness,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '人から「寝てたよ」と言われたときに押してください。'
-              'アプリが検知できなかった居眠りも記録に残せます。',
+              context.l10n.logDrowsinessHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 14),
@@ -83,15 +86,15 @@ class _RecordCard extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.record_voice_over_outlined, size: 20),
-                label: const Text('指摘された'),
+                label: Text(context.l10n.logReportedAction),
                 onPressed: () async {
                   await log.add(SleepEventType.pointedOut);
                   if (!context.mounted) return;
                   ScaffoldMessenger.of(context)
                     ..clearSnackBars()
                     ..showSnackBar(
-                      const SnackBar(
-                        content: Text('記録しました'),
+                      SnackBar(
+                        content: Text(context.l10n.logSaved),
                         behavior: SnackBarBehavior.floating,
                         duration: Duration(seconds: 2),
                       ),
@@ -129,15 +132,33 @@ class _PatternCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('パターン', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.logPatterns,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 14),
-            _StatLine(label: '今週の居眠り', value: '$weekUnintended回'),
-            _StatLine(label: '過去2週間で居眠りした日数', value: '$daysAffected日'),
-            _StatLine(label: '過去2週間に指摘された回数', value: '$pointedOut回'),
-            if (peak != null) _StatLine(label: '起きやすい時間帯', value: '$peak時ごろ'),
+            _StatLine(
+              label: context.l10n.logWeekEpisodes,
+              value: context.l10n.logEpisodeCount(weekUnintended),
+            ),
+            _StatLine(
+              label: context.l10n.logAffectedDays,
+              value: context.l10n.logDayCount(daysAffected),
+            ),
+            _StatLine(
+              label: context.l10n.logReportedCount,
+              value: context.l10n.logEpisodeCount(pointedOut),
+            ),
+            if (peak != null)
+              _StatLine(
+                label: context.l10n.logPeakHour,
+                value: context.l10n.logAroundHour(
+                  TimeOfDay(hour: peak, minute: 0).format(context),
+                ),
+              ),
             const SizedBox(height: 14),
             Text(
-              '時間帯の分布（過去30日）',
+              context.l10n.logHourDistribution,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 6),
@@ -237,8 +258,11 @@ class _HourChart extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            for (final t in ['0時', '6時', '12時', '18時', '23時'])
-              Text(t, style: TextStyle(fontSize: 10, color: c.textDim)),
+            for (final hour in [0, 6, 12, 18, 23])
+              Text(
+                context.l10n.hourOfDay(hour),
+                style: TextStyle(fontSize: 10, color: c.textDim),
+              ),
           ],
         ),
       ],
@@ -276,7 +300,7 @@ class _ConsultCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    '一度受診を検討しませんか',
+                    context.l10n.logConsiderCare,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ),
@@ -284,11 +308,7 @@ class _ConsultCard extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              '日中の居眠りが何日にもわたって続いています。'
-              '「気合いが足りない」ではなく、睡眠時無呼吸症候群・ナルコレプシー・糖尿病・'
-              '甲状腺機能低下症・貧血など、治療できる病気が背景にあることがあります。\n\n'
-              '睡眠外来、または内科・かかりつけ医に相談してみてください。'
-              'このアプリの記録画面を見せると、いつ・どのくらい眠くなるかを説明しやすくなります。',
+              context.l10n.logConsiderCareHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
@@ -300,8 +320,7 @@ class _ConsultCard extends StatelessWidget {
                 border: Border.all(color: c.border),
               ),
               child: Text(
-                'これは診断ではありません。このアプリは記録を取るだけで、'
-                '病気があるかどうかを判定することはできません。',
+                context.l10n.logDiagnosisDisclaimer,
                 style: Theme.of(
                   context,
                 ).textTheme.bodyMedium?.copyWith(fontSize: 12),
@@ -321,7 +340,8 @@ class _SymptomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
-    final checkedUrgent = sleepSymptoms.any(
+    final symptoms = sleepSymptoms(context.l10n);
+    final checkedUrgent = symptoms.any(
       (s) => s.urgent && log.checkedSymptomIds.contains(s.id),
     );
 
@@ -332,15 +352,17 @@ class _SymptomCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('気になる症状', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.logSymptoms,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '当てはまるものにチェックすると、受診時に伝えるべき内容がまとまります。'
-              'チェックの数で病気が決まるわけではありません。',
+              context.l10n.logSymptomsHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
-            for (final s in sleepSymptoms)
+            for (final s in symptoms)
               _SymptomTile(
                 symptom: s,
                 checked: log.checkedSymptomIds.contains(s.id),
@@ -368,8 +390,7 @@ class _SymptomCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        '運転中の眠気は命に関わります。原因がはっきりするまで運転は控え、'
-                        '早めに医療機関を受診してください。',
+                        context.l10n.logDrivingWarning,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           color: c.text,
                           fontWeight: FontWeight.w600,
@@ -494,15 +515,21 @@ class _HistoryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('履歴', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.historyTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '記録は端末内にのみ保存され、約90日で自動的に消えます。',
+              context.l10n.historyRetention,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
             if (recent.isEmpty)
-              Text('まだ記録はありません。', style: Theme.of(context).textTheme.bodyMedium)
+              Text(
+                context.l10n.historyEmpty,
+                style: Theme.of(context).textTheme.bodyMedium,
+              )
             else
               for (final e in recent)
                 Container(
@@ -527,9 +554,7 @@ class _HistoryCard extends StatelessWidget {
                       const SizedBox(width: 9),
                       Expanded(
                         child: Text(
-                          e.note == null
-                              ? e.type.label
-                              : '${e.type.label}・${e.note}',
+                          e.displayLabel(context.l10n),
                           overflow: TextOverflow.ellipsis,
                           style: Theme.of(
                             context,
@@ -549,7 +574,7 @@ class _HistoryCard extends StatelessWidget {
                         visualDensity: VisualDensity.compact,
                         constraints: const BoxConstraints(),
                         padding: const EdgeInsets.only(left: 6),
-                        tooltip: 'この記録を削除',
+                        tooltip: context.l10n.deleteEntry,
                         onPressed: () => log.remove(e),
                       ),
                     ],

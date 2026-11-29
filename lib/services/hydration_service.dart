@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/app_language.dart';
+
 import 'notification_scheduler.dart';
 
 /// 水分補給のリマインダー。決めた間隔・時間帯で「一口」をすすめる。
@@ -83,7 +85,8 @@ class HydrationService extends ChangeNotifier {
     required int intervalMinutes,
     required int fromHour,
     required int toHour,
-    int max = NotificationIds.hydrationToExclusive - NotificationIds.hydrationFrom,
+    int max =
+        NotificationIds.hydrationToExclusive - NotificationIds.hydrationFrom,
   }) {
     if (fromHour >= toHour || intervalMinutes <= 0) return const [];
     final out = <DateTime>[];
@@ -120,8 +123,8 @@ class HydrationService extends ChangeNotifier {
       await _scheduler.scheduleAt(
         id: NotificationIds.hydrationFrom + i,
         channel: NotificationChannels.hydration,
-        title: '水分補給',
-        body: 'そろそろ水を一口。',
+        title: AppLanguage.current.hydration,
+        body: AppLanguage.current.hydrationReminderBody,
         at: slots[i],
       );
     }

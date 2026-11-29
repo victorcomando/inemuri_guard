@@ -778,4 +778,828 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get roadUserHelp =>
       '初期状態はオフ。通信なしで画面全体を解析し、前方中央の歩行者・自転車・バイクを知らせます。通常の中央拡大より遠い車を見逃しやすくなります。衝突の予測ではなく、見逃し・誤報があります。録画開始前に設定してください。';
+
+  @override
+  String get termsLink => '利用規約';
+
+  @override
+  String get aboutDrivingBody =>
+      '本アプリは運転者の注意義務や安全確認を代替するものではなく、運転支援装置・安全装置でもありません。眠気の兆候を見逃すこと、眠っていないのに作動することがあります。本アプリの動作・不作動・表示に依拠して生じた事故・損害について、当運営者は一切の責任を負いません。運転中は端末を操作しないでください。端末は視界や操作の妨げにならない位置に確実に固定し、道路交通法など各地域の法令に従ってご利用ください。眠気を感じたら、アプリの反応にかかわらず安全な場所に停車して休んでください。';
+
+  @override
+  String get aboutDrivingTitle => '運転・車内でのご利用について';
+
+  @override
+  String get aboutBody =>
+      'カメラでまぶたと頭の傾きを見て、眠気の兆候が続いたら音・振動・画面・ライトで起こす道具です。まぶたと頭の解析は端末の中だけで行い、映像を送信しません。マイクの音も録音しません。録画するのは、自分で開いたドラレコ（背面カメラ・端末内に保存）だけです。\n\n車モードの「制限速度を知らせる」は、いる場所のおおよその区画（約 2km 四方）をOpenStreetMap の地図サーバーへ送って制限速度を引きます（設定で切れます）。\n\n「声で止める」は端末の音声認識機能を使うため、鳴っている間の音声が端末外の認識サービスで処理されることがあります（設定で切れます）。\n\n補助の道具であり、睡眠の代わり・医療機器・安全装置ではありません。暗さ・眼鏡・サングラス・マスク・顔の向きなどで、見逃しや誤作動があります。強い眠気が続く場合は医療機関にご相談ください。';
+
+  @override
+  String get aboutTitle => 'このアプリについて';
+
+  @override
+  String get developerEnabled => '開発者モードON：広告を消しました';
+
+  @override
+  String get developerPassphraseWrong => '合言葉が違います';
+
+  @override
+  String get enableAction => '有効にする';
+
+  @override
+  String get cancelAction => 'キャンセル';
+
+  @override
+  String get developerPassphrase => '合言葉';
+
+  @override
+  String get developerMode => '開発者モード';
+
+  @override
+  String get supportCoffeeHint => 'Buy Me a Coffee を開く';
+
+  @override
+  String get supportCoffee => '開発者にコーヒーをおごる ☕';
+
+  @override
+  String get supportPostHint => '感想をつぶやく';
+
+  @override
+  String get supportPost => '𝕏 でポストする';
+
+  @override
+  String get supportShareHint => 'LINEなどで友だちに送る';
+
+  @override
+  String get supportShare => 'アプリを共有';
+
+  @override
+  String get supportReviewHint => 'Playストアで評価する';
+
+  @override
+  String get supportReview => 'レビューを書く';
+
+  @override
+  String get supportHint => '広めてもらえると、開発を続ける力になります。';
+
+  @override
+  String get supportTitle => '応援する';
+
+  @override
+  String premiumPurchaseFailed(String error) {
+    return '購入に失敗しました：$error';
+  }
+
+  @override
+  String get premiumRestore => '購入を復元';
+
+  @override
+  String get premiumStoreUnavailable => 'ストアに接続できませんでした。時間をおいて開き直してください。';
+
+  @override
+  String get premiumUnavailable => 'この商品は準備中です。';
+
+  @override
+  String premiumBuy(String price) {
+    return 'プレミアムにする　$price';
+  }
+
+  @override
+  String get premiumLegacy => '以前に広告除去やテーマを買った方は、そのままプレミアムです。';
+
+  @override
+  String get premiumAllThemes => 'テーマが全部使える';
+
+  @override
+  String get premiumNoAds => '記録画面の広告が出なくなる';
+
+  @override
+  String get premiumHint => '買い切り一回で、ずっと。起こす機能はこれからも全部無料です。';
+
+  @override
+  String get premiumPurchased => '購入済みです。ありがとうございます。';
+
+  @override
+  String get premiumTitle => 'プレミアム';
+
+  @override
+  String get comingSoon => '準備中';
+
+  @override
+  String get themeApply => '使う';
+
+  @override
+  String get themePremiumHint =>
+      '有料のテーマはプレミアムに含まれます。どのテーマも端末のライト／ダーク設定に合わせて切り替わります。';
+
+  @override
+  String get themeFollowsSystem => 'どのテーマも端末のライト／ダーク設定に合わせて切り替わります。';
+
+  @override
+  String get themeTitle => 'テーマ';
+
+  @override
+  String get watchBridgeLimitations =>
+      '時計の接続・到達をこの画面で確認する機能はありません。Wear OS以外はメーカーの通知転送対応によります。時計に「止める」が表示される場合は警告を停止できます。通知を払い消すだけではアラームは止まりません。';
+
+  @override
+  String get watchBridgeTroubleshooting =>
+      '届かない場合は、時計の管理アプリで「居眠りガード」の通知を許可し、時計の消音・おやすみモードと接続状態を確認してください。スマホ使用中も時計へ通知する設定が必要な機種があります。';
+
+  @override
+  String get watchBridgeTestFailed => '通知を出せませんでした。スマホの通知許可を確認してください。';
+
+  @override
+  String get watchBridgeTestSent =>
+      'テスト通知を出しました。時計が振動したか確認してください。スマホも振動する場合があります。';
+
+  @override
+  String get watchBridgeTest => '時計への通知を試す';
+
+  @override
+  String get watchBridgeToggleHint => 'オフにしてもスマホ側の振動・音は変わりません';
+
+  @override
+  String get watchBridgeToggle => '時計へ転送する';
+
+  @override
+  String get watchBridgeHint =>
+      '対応する時計へ警告通知を転送し、時計側の設定に応じて振動で知らせます。Wear OSでは専用の時計アプリは不要です。';
+
+  @override
+  String get watchBridgeTitle => 'スマートウォッチにも知らせる';
+
+  @override
+  String settingsRearCameraHint(String flashHint) {
+    return '画面を外へ向けて置き、背面カメラで自分を見ます。$flashHint机では切ったままで。';
+  }
+
+  @override
+  String get settingsRearCamera => '裏向きに置いて背面カメラで見張る';
+
+  @override
+  String get experimentalFeaturesHint => '試している機能。動かない端末・場面があります。';
+
+  @override
+  String get experimentalFeatures => '開発中の機能（β）';
+
+  @override
+  String get carOtherShortcuts =>
+      'ほかの入口：クイック設定に「居眠りガード」タイルを追加すると、どの画面からでも 1 回で始まります。ホルダーに NFC タグ（URI: inemuri://start）を貼れば、置くだけで開きます。自動化アプリからは com.stop.sleeping.START で起動できます。';
+
+  @override
+  String get carActivityPermission => '身体活動認識の許可が必要です。';
+
+  @override
+  String get carDetectDrivingHint =>
+      '端末の身体活動認識で「乗り物に乗った」を受けます。バス・電車と区別できないので、通勤電車でも通知が出ます。位置情報は使いません。';
+
+  @override
+  String get carDetectDriving => '運転を体で検知して始める（試験的）';
+
+  @override
+  String get disconnect => '解除';
+
+  @override
+  String carStartOnConnect(String device) {
+    return '$device につながったら始めます';
+  }
+
+  @override
+  String get carSelectBluetooth => '車のオーディオを選んでください（位置情報は使いません）';
+
+  @override
+  String get carStartBluetooth => '車の Bluetooth につながったら';
+
+  @override
+  String get carAutoStartHint =>
+      'アプリを開く手間を無くします。乗ったことを検知すると、画面がロック中ならそのまま開いて見張りが始まり、解除中なら通知が出て 1 タップで始まります。降りたら止まります。';
+
+  @override
+  String get carAutoStart => '車に乗ったら始める';
+
+  @override
+  String get carChooseAudio => '車のオーディオはどれ？';
+
+  @override
+  String get carNoPairedDevices =>
+      'ペアリング済みの Bluetooth 機器が見つかりません。先に端末の設定で車とペアリングし、Bluetooth の許可を与えてください。';
+
+  @override
+  String get settingsFlashAlarmHint => '通常は音と振動で知らせます。点滅が苦手な方はオフのまま使えます。';
+
+  @override
+  String get settingsFlashAlarm => 'アラーム中に画面を点滅させる';
+
+  @override
+  String get settingsIlluminateHint =>
+      '暗くて顔が見つからないとき、画面を白く明るくして顔を照らします。顔が見つかると元に戻ります。';
+
+  @override
+  String get settingsIlluminate => '暗いところでは画面で照らす';
+
+  @override
+  String get settingsStartOnOpenHint => 'アプリを開くだけでカメラが始まります。';
+
+  @override
+  String get settingsStartOnOpen => '開いた瞬間から見張る';
+
+  @override
+  String get settingsDetection => '検知の設定';
+
+  @override
+  String get breathingPermissionHint => 'マイクを起動できませんでした。設定でマイク権限を許可してください。';
+
+  @override
+  String get breathingStart => 'マイク検知を開始';
+
+  @override
+  String get secondUnit => '秒';
+
+  @override
+  String get breathingThreshold => '何秒続いたら起こす？';
+
+  @override
+  String get breathingRegularFor => '規則的な呼吸を検知している時間';
+
+  @override
+  String get breathingVolume => '音量レベル';
+
+  @override
+  String get breathingSensorHint => '静かで規則的な呼吸音が続いたら検知します。カメラと併用可。';
+
+  @override
+  String get breathingSensorTitle => '寝息センサー（マイク）';
+
+  @override
+  String hourOfDay(int hour) {
+    return '$hour時';
+  }
+
+  @override
+  String get hydrationTimingHint =>
+      '時刻はおおよそです。省電力の仕組みで数分遅れることがあり、メーカーの省電力設定によっては届かないこともあります。届かないときは、このアプリの電池の最適化を外してみてください。';
+
+  @override
+  String get hydrationHours => '知らせる時間帯';
+
+  @override
+  String shortMinutes(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String get intervalLabel => '間隔';
+
+  @override
+  String get hydrationToggle => '水分補給を知らせる';
+
+  @override
+  String get hydrationHint =>
+      '軽い脱水は眠気とだるさを強めます。決めた間隔で「一口」をすすめる通知を出します。アプリを閉じていても届きます。';
+
+  @override
+  String hydrationNext(String time, String day) {
+    return '次は $day$time ごろ';
+  }
+
+  @override
+  String get hydrationInvalidHours => '時間帯の設定を見直してください（開始が終了より前になっているか）。';
+
+  @override
+  String get pomodoroNotificationHint =>
+      '他のアプリを開いている間に区間が終わったときは、通知で知らせます。省電力の仕組みで数分遅れることがあります。';
+
+  @override
+  String get longer => '長く';
+
+  @override
+  String get shorter => '短く';
+
+  @override
+  String get minuteUnit => '分';
+
+  @override
+  String get pomodoroBreak => '休憩';
+
+  @override
+  String get pomodoroWork => '作業';
+
+  @override
+  String get resetAction => 'リセット';
+
+  @override
+  String get pauseAction => '一時停止';
+
+  @override
+  String get resumeAction => '再開';
+
+  @override
+  String get startAction => '開始';
+
+  @override
+  String pomodoroRound(int round) {
+    return '$round回目';
+  }
+
+  @override
+  String get pomodoroHint =>
+      '作業と休憩を区切ると集中が続き、眠気の波にも気づきやすくなります。区間が終わるたびに合図します。次の区間は自分で始めてください。';
+
+  @override
+  String get pomodoroBreakDone => '休憩が終わりました。「開始」で次の作業へ';
+
+  @override
+  String get pomodoroWorkDone => '作業が終わりました。「開始」で休憩へ';
+
+  @override
+  String get pomodoroOnBreak => '休憩中';
+
+  @override
+  String get pomodoroPaused => '一時停止中';
+
+  @override
+  String get pomodoroWorking => '作業中';
+
+  @override
+  String get pomodoroIdle => '「開始」で作業を始めます';
+
+  @override
+  String get pomodoroBreakEndedMessage => '休憩が終わりました。次の作業へ。';
+
+  @override
+  String get pomodoroWorkEndedMessage => '作業時間が終わりました。休憩に入りましょう。';
+
+  @override
+  String get adPrivacyOptional => 'この画面を開かなくても検知は使えます。';
+
+  @override
+  String get adPrivacyLoadError => '広告の設定を読み込めませんでした。タップで再試行できます。検知は使えます。';
+
+  @override
+  String get adPrivacyBusy => '検知とタイマーを停止すると変更できます。';
+
+  @override
+  String get adPrivacySettings => '広告のプライバシー設定';
+
+  @override
+  String get detectionHistory => '検知履歴';
+
+  @override
+  String get alarmTonePreview => '音を確認';
+
+  @override
+  String get alarmTone => 'アラーム音';
+
+  @override
+  String get improveDisclaimer =>
+      'これらは一般的な健康情報で、個別の診断や治療の代わりにはなりません。効果の出かたには個人差があります。生活を整えても日中の眠気が続く場合、睡眠時無呼吸症候群など治療が必要な病気が隠れていることがあるため、医療機関にご相談ください。';
+
+  @override
+  String get improveCbtBody =>
+      '不眠症の認知行動療法（CBT-I）は、米国睡眠医学会のガイドラインで慢性不眠症の第一選択とされています。メタ解析では寝つきまでの時間が約19分、夜中に目が覚めている時間が約26分短縮し、その効果は治療終了後も持続しました。睡眠薬と比べて効果は同等以上で、より長続きすると報告されています。';
+
+  @override
+  String get improveCbtTitle => '不眠が続くなら CBT-I';
+
+  @override
+  String get improveShortNapBody =>
+      '10分の仮眠は起きた直後から眠気・疲労感・認知課題の成績を改善し、その効果は最大155分続きました。眠気と戦い続けるより効率的です。ただし仮眠は睡眠不足の埋め合わせにはならず、夜の睡眠を削る理由にはできません。';
+
+  @override
+  String get improveShortNap => '眠気は我慢せず10分の仮眠にする';
+
+  @override
+  String get improveAasmSource =>
+      'AASM 臨床実践ガイドライン（Edinger JD, et al. J Clin Sleep Med. 2021;17(2):255-262）';
+
+  @override
+  String get improveBedForSleepBody =>
+      'ベッドでスマホを見たり仕事をしたりすると、脳が寝床を覚醒の場所として学習します。眠れないまま20分以上経ったら一度ベッドを出る——これは刺激制御法と呼ばれ、CBT-I の中核をなす技法のひとつです。';
+
+  @override
+  String get improveBedForSleep => 'ベッドは「眠るため」だけに使う';
+
+  @override
+  String get improveMorningLightSource =>
+      '体内時計への光の作用に基づく一般的な推奨（AASM ガイドラインの生活指導に含まれる）';
+
+  @override
+  String get improveMorningLightBody =>
+      '朝の強い光は体内時計を前倒しし、夜の入眠を早めます。窓際で数分過ごす、通勤で一駅歩くなど、屋外の明るさに当たるのが確実です。';
+
+  @override
+  String get improveMorningLight => '朝、起きて1時間以内に光を浴びる';
+
+  @override
+  String get improveCaffeineBody =>
+      'メタ解析では、カフェイン摂取により総睡眠時間が平均45分短くなり、寝つきも約9分遅くなりました。コーヒー1杯（約107mg）なら就寝の8.8時間前まで、というのが解析から示された目安です。23時に寝るなら14時ごろが最後の1杯になります。';
+
+  @override
+  String get improveCaffeine => 'カフェインは就寝の約9時間前まで';
+
+  @override
+  String get improveWakeScheduleBody =>
+      '寝る時刻より「起きる時刻」を固定するほうが体内時計は安定します。休日の寝だめは時差ボケに近い状態を作り、月曜の眠気を強めます。';
+
+  @override
+  String get improveWakeSchedule => '起きる時刻を毎日そろえる';
+
+  @override
+  String get improveInsomniaIntro =>
+      'はじめに正直なところ：下の生活習慣（睡眠衛生）だけでは、慢性的な不眠に対して臨床的に十分な改善は出ないことが複数の研究で示されています。眠れない状態が続く場合は、習慣の工夫にとどめず「不眠症の認知行動療法（CBT-I）」を扱う医療機関に相談するのが近道です。';
+
+  @override
+  String get improveIntro => '研究で効果が確認されている習慣を、根拠つきで並べています。';
+
+  @override
+  String get improveTitle => '日中の眠気を減らす';
+
+  @override
+  String get deleteEntry => 'この記録を削除';
+
+  @override
+  String get historyEmpty => 'まだ記録はありません。';
+
+  @override
+  String get historyRetention => '記録は端末内にのみ保存され、約90日で自動的に消えます。';
+
+  @override
+  String get historyTitle => '履歴';
+
+  @override
+  String get logDrivingWarning =>
+      '運転中の眠気は命に関わります。原因がはっきりするまで運転は控え、早めに医療機関を受診してください。';
+
+  @override
+  String get logSymptomsHint =>
+      '当てはまるものにチェックすると、受診時に伝えるべき内容がまとまります。チェックの数で病気が決まるわけではありません。';
+
+  @override
+  String get logSymptoms => '気になる症状';
+
+  @override
+  String get logDiagnosisDisclaimer =>
+      'これは診断ではありません。このアプリは記録を取るだけで、病気があるかどうかを判定することはできません。';
+
+  @override
+  String get logConsiderCareHint =>
+      '日中の居眠りが何日にもわたって続いています。「気合いが足りない」ではなく、睡眠時無呼吸症候群・ナルコレプシー・糖尿病・甲状腺機能低下症・貧血など、治療できる病気が背景にあることがあります。\n\n睡眠外来、または内科・かかりつけ医に相談してみてください。このアプリの記録画面を見せると、いつ・どのくらい眠くなるかを説明しやすくなります。';
+
+  @override
+  String get logConsiderCare => '一度受診を検討しませんか';
+
+  @override
+  String get logHourDistribution => '時間帯の分布（過去30日）';
+
+  @override
+  String logAroundHour(String time) {
+    return '$timeごろ';
+  }
+
+  @override
+  String get logPeakHour => '起きやすい時間帯';
+
+  @override
+  String logEpisodeCount(int count) {
+    return '$count回';
+  }
+
+  @override
+  String get logReportedCount => '過去2週間に指摘された回数';
+
+  @override
+  String logDayCount(int count) {
+    return '$count日';
+  }
+
+  @override
+  String get logAffectedDays => '過去2週間で居眠りした日数';
+
+  @override
+  String get logWeekEpisodes => '今週の居眠り';
+
+  @override
+  String get logPatterns => 'パターン';
+
+  @override
+  String get logSaved => '記録しました';
+
+  @override
+  String get logReportedAction => '指摘された';
+
+  @override
+  String get logDrowsinessHint =>
+      '人から「寝てたよ」と言われたときに押してください。アプリが検知できなかった居眠りも記録に残せます。';
+
+  @override
+  String get logDrowsiness => '居眠りを記録';
+
+  @override
+  String get gotIt => '了解';
+
+  @override
+  String get napEasterEggBody =>
+      '今日の仮眠、合計30分こえたね。\n\n（ちなみに自分は『ガキの使い』のクイズで松本人志さんがとっさに作った、実在しない架空の動物です。しっぽはあるけど9が嫌いなだけで他に特技はありません）\n\n本題：「1日30分睡眠」のショートスリーパー系チャレンジは、体質が特殊なごく一部の人の話で、医学的に誰でも真似できるものじゃないよ。\n\nこのアプリは「起きるための仮眠」用。寝不足を仮眠だけで帳消しにしようとせず、夜はちゃんと寝てね。';
+
+  @override
+  String get napEasterEggTitle => '🦄 クイヤより';
+
+  @override
+  String napAnimalReveal(String emoji, String animal, String message) {
+    return '$emoji $animal登場！ $message';
+  }
+
+  @override
+  String get napGenericMessage => 'おつかれさま';
+
+  @override
+  String get napGenericAnimal => 'いきもの';
+
+  @override
+  String get napKoalaMessage => 'ちょっと寝ぼけるかも';
+
+  @override
+  String get napKoala => 'コアラ';
+
+  @override
+  String get napOtterMessage => 'そろそろ効いてくるよ';
+
+  @override
+  String get napOtter => 'カワウソ';
+
+  @override
+  String get napSquirrelMessage => 'ちょうどいい長さ！';
+
+  @override
+  String get napSquirrel => 'リス';
+
+  @override
+  String get napHamsterMessage => 'ちょこっと仮眠、おつかれさま';
+
+  @override
+  String get napHamster => 'ハムスター';
+
+  @override
+  String get napResearchDisclaimer =>
+      '注意：これらは少人数の健康な成人を対象にした実験結果で、効果の出かたには個人差があります。仮眠は睡眠不足の代わりにはならず、夜の睡眠時間を削る理由にはできません。日中の強い眠気が続く場合は、睡眠時無呼吸症候群などが隠れていることもあるため医療機関にご相談ください。';
+
+  @override
+  String get napLongBody =>
+      '起床直後に判断力や反応が一時的に落ちる睡眠慣性は、深い睡眠段階に入ってから起きるほど強く出ます。仕事の合間に取る仮眠を短く区切るのは、この寝ぼけを避けるためです。';
+
+  @override
+  String get napLongTitle => '長い仮眠ほど「寝ぼけ」が残りやすい';
+
+  @override
+  String get napTenBestBody =>
+      '5・10・20・30分の仮眠を同じ参加者で比較した実験では、10分の仮眠だけが起きた直後から眠気・疲労感・認知課題の成績すべてで改善を示し、その効果は最大155分続きました。5分では効果がほとんど確認されず、20分では効果が出るまで約35分かかり、30分では起床直後に一時的な能力低下（睡眠慣性＝寝ぼけ）が見られました。';
+
+  @override
+  String get napTenBestTitle => '10分がもっとも効率が良かった';
+
+  @override
+  String get napResearch => '根拠にした研究';
+
+  @override
+  String get recommended => 'おすすめ';
+
+  @override
+  String get napStart => '仮眠を開始';
+
+  @override
+  String get napLength => '仮眠時間';
+
+  @override
+  String get timeRemaining => '残り時間';
+
+  @override
+  String get napWakeTime => '起きる時間です';
+
+  @override
+  String get napPowerHint => '眠気を我慢するより短く区切って眠るほうが、日中の眠気と作業成績が回復しやすいと報告されています。';
+
+  @override
+  String get napPowerTitle => 'パワーナップタイマー';
+
+  @override
+  String get napThirtyEvidence => '寝ぼけが出やすい';
+
+  @override
+  String get napTwentyEvidence => '効果は約35分後';
+
+  @override
+  String get napTenEvidence => '直後から効く';
+
+  @override
+  String get napFiveEvidence => '効果はごくわずか';
+
+  @override
+  String sleepWeeklyAverage(String duration, String days) {
+    return '7日平均 $duration（$daysぶん）';
+  }
+
+  @override
+  String get saveEntry => '記録する';
+
+  @override
+  String get sleepWakeTime => '起きた時刻';
+
+  @override
+  String get bedtimeHint => '起きた時刻より遅ければ前の晩として扱います';
+
+  @override
+  String get bedtime => '寝た時刻';
+
+  @override
+  String get wakeDate => '起きた日';
+
+  @override
+  String get sleepTimeHint =>
+      '寝た時刻と起きた時刻だけを記録します。日中の眠気が「寝不足」のせいかを、あとから自分で確かめるためのものです。診断ではありません。';
+
+  @override
+  String get sleepTimeTitle => '睡眠時間';
+
+  @override
+  String sleepDurationHours(String hours) {
+    return '$hours時間';
+  }
+
+  @override
+  String get sleepTimeInvalid => '時刻の組み合わせがおかしいようです。';
+
+  @override
+  String sleepTimeSaved(String duration) {
+    return '記録しました。$duration';
+  }
+
+  @override
+  String get skinSakuraHint => '春の昼下がり。淡いピンクの配色';
+
+  @override
+  String get skinSakura => 'サクラ';
+
+  @override
+  String get skinForestHint => '森の休憩所。緑を基調にした穏やかな配色';
+
+  @override
+  String get skinForest => 'フォレスト';
+
+  @override
+  String get skinMidnightHint => '深夜の作業机。紫がかった暗い配色';
+
+  @override
+  String get skinMidnight => 'ミッドナイト';
+
+  @override
+  String get skinPaperHint => '初期テーマ。紙とインクの落ち着いた配色';
+
+  @override
+  String get skinPaper => 'ペーパー';
+
+  @override
+  String get conditionRestlessLegs => 'レストレスレッグス症候群';
+
+  @override
+  String get symptomRestlessLegsHint => 'じっとしていると脚に不快感が出て、動かすと楽になるのが特徴です。';
+
+  @override
+  String get symptomRestlessLegs => '脚がむずむずして寝つけない';
+
+  @override
+  String get conditionAnemia => '貧血';
+
+  @override
+  String get conditionHypothyroidism => '甲状腺機能低下症';
+
+  @override
+  String get symptomFatigueHint => '睡眠の問題ではなく、代謝や血液の状態が背景にあることがあります。';
+
+  @override
+  String get symptomFatigue => '十分寝てもだるい／寒がりになった／むくみがある';
+
+  @override
+  String get conditionDiabetes => '糖尿病';
+
+  @override
+  String get symptomThirstHint => '眠気とあわせて出ることがある全身症状です。';
+
+  @override
+  String get symptomThirst => 'のどが異常に渇く／トイレが近い／体重が減った';
+
+  @override
+  String get conditionHypersomnia => '特発性過眠症';
+
+  @override
+  String get conditionNarcolepsy => 'ナルコレプシー';
+
+  @override
+  String get symptomSleepAttackHint => '会話中や食事中など、通常なら眠らない場面でも眠ってしまう場合。';
+
+  @override
+  String get symptomSleepAttack => '突然、抗えない強い眠気に襲われる';
+
+  @override
+  String get symptomSleepParalysisHint => '意識はあるのに体が動かない、実在しないものが見える・聞こえるなど。';
+
+  @override
+  String get symptomSleepParalysis => '金縛りや、寝入りばな・起き際の幻覚がある';
+
+  @override
+  String get symptomCataplexyHint => '感情が動いたときに膝が崩れる、あごの力が抜けるなど。情動脱力発作と呼ばれます。';
+
+  @override
+  String get symptomCataplexy => '笑ったり驚いたりすると体の力が抜ける';
+
+  @override
+  String get conditionSleepApnea => '睡眠時無呼吸症候群';
+
+  @override
+  String get symptomMorningHeadacheHint => '夜間に呼吸が浅くなっているときに出やすい症状です。';
+
+  @override
+  String get symptomMorningHeadache => '朝起きたときに頭痛や口の渇きがある';
+
+  @override
+  String get symptomSnoreHint => '同居している人からの指摘は重要な情報です。診察時に伝えてください。';
+
+  @override
+  String get symptomSnore => 'いびきが大きい／寝ている間に呼吸が止まると言われた';
+
+  @override
+  String get symptomSeekCare => '早めの受診が必要';
+
+  @override
+  String get symptomDrivingHint => '居眠り運転は命に関わります。眠気の原因がはっきりするまで運転は控えてください。';
+
+  @override
+  String get symptomDriving => '運転中に眠くなった／ヒヤリとしたことがある';
+
+  @override
+  String get hydrationReminderBody => 'そろそろ水を一口。';
+
+  @override
+  String get pomodoroBreakEndedBody => '次の作業へ。';
+
+  @override
+  String get pomodoroWorkEndedBody => '休憩に入りましょう。';
+
+  @override
+  String get pomodoroBreakEndedTitle => '休憩が終わりました';
+
+  @override
+  String get pomodoroWorkEndedTitle => '作業時間が終わりました';
+
+  @override
+  String get logPlannedNap => '計画仮眠';
+
+  @override
+  String get logReported => '人から指摘された';
+
+  @override
+  String get logDetected => 'アプリが検知';
+
+  @override
+  String get cameraStreamStopped => 'カメラ入力が停止しました';
+
+  @override
+  String get debugNotificationTest => '通知経路の確認（dart-define）';
+
+  @override
+  String get settingsRearFlashHint => 'アラーム中は背面のライトも点滅します。';
+
+  @override
+  String get hydrationTomorrow => '明日 ';
+
+  @override
+  String get supportShareText => '机で使える、カメラでまぶたを見守る「居眠りガード」。仮眠タイマーも使えます。';
+
+  @override
+  String get loggedEyeClosure => '目の開閉';
+
+  @override
+  String get loggedHeadTilt => '姿勢の傾き';
+
+  @override
+  String get loggedBreathing => '寝息のような音';
+
+  @override
+  String logEventWithDetail(String label, String detail) {
+    return '$label・$detail';
+  }
+
+  @override
+  String get readoutEyes => '目';
+
+  @override
+  String get readoutClosed => '閉眼';
+
+  @override
+  String get readoutFace => '顔';
+
+  @override
+  String get readoutAlerts => '警告';
+
+  @override
+  String get dashcamRecording => '録画中';
 }

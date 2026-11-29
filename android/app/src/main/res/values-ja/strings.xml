@@ -14,4 +14,10 @@
     <string name="camera_capture_failed">カメラの撮影を開始できませんでした</string>
     <string name="camera_config_failed">カメラを構成できませんでした</string>
     <string name="settings_open_failed">設定を開けませんでした</string>
+    <string name="car_start_channel">車に乗ったら始める</string>
+    <string name="car_start_channel_description">車の Bluetooth につながった・運転を検知したときに、見張りを始めるための通知</string>
+    <string name="car_start_title">車に乗りましたか？</string>
+    <string name="car_start_body">タップで居眠りの見張りを始めます（%1$s）</string>
+    <string name="car_start_reason_driving">運転を検知</string>
+    <string name="car_start_reason_test">テスト</string>
 </resources>

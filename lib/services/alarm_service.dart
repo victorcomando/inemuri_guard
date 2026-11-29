@@ -11,10 +11,10 @@ import 'voice_stop.dart';
 enum AlarmTone { chime, siren, bell }
 
 extension AlarmToneX on AlarmTone {
-  String get label => switch (this) {
-    AlarmTone.chime => AppLanguage.current.toneChime,
-    AlarmTone.siren => AppLanguage.current.toneSiren,
-    AlarmTone.bell => AppLanguage.current.toneBell,
+  String label(AppLocalizations l10n) => switch (this) {
+    AlarmTone.chime => l10n.toneChime,
+    AlarmTone.siren => l10n.toneSiren,
+    AlarmTone.bell => l10n.toneBell,
   };
 
   String get asset => switch (this) {

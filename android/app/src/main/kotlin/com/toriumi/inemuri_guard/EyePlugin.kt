@@ -54,7 +54,7 @@ class EyePlugin(private val context: Context, messenger: BinaryMessenger) {
         method.setMethodCallHandler { call, result ->
             when (call.method) {
                 "start" -> {
-                    val text = call.argument<String>("text") ?: "動作中"
+                    val text = call.argument<String>("text") ?: context.getString(R.string.monitor_running)
                     val i = Intent(context, EyeService::class.java).apply {
                         action = EyeService.ACTION_START
                         putExtra(EyeService.EXTRA_TEXT, text)

@@ -26,11 +26,12 @@ agendadas e nomes de canais existentes podem exigir reiniciar o aplicativo.
   variante do sistema e depois `pt-BR`. A voz dos avisos de trânsito usa `pt-BR`,
   quando disponível.
 
-O upstream ainda tem textos fixos em japonês fora dos catálogos, principalmente
-em configurações, histórico, hábitos, cochilo e compras. Este fork não promete
-tradução integral dessas telas. Os termos completos abrem em inglês; a política
-de privacidade permanece em japonês. Traduzir a interface não altera os números
-de emergência nem adapta serviços externos ao Brasil.
+Configurações, histórico, hábitos, cochilo, compras, lembretes e avisos nativos
+do Android acompanham o idioma selecionado pelo app. Os registros criados por
+versões anteriores também são exibidos no idioma atual quando o texto foi
+gerado pelo app. Os documentos externos de termos e privacidade abrem em
+inglês quando o app está em português. A tradução mantém os números de
+emergência e os serviços externos do projeto original.
 
 ## APK
 

@@ -64,9 +64,9 @@ class _DashcamScreenState extends State<DashcamScreen>
   Future<void> _openEmergency() async {
     if (_emergencyOpen || !mounted) return;
     _emergencyOpen = true;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => const EmergencyScreen()),
-    );
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const EmergencyScreen()));
     _emergencyOpen = false;
   }
 
@@ -119,12 +119,16 @@ class _DashcamScreenState extends State<DashcamScreen>
                         bottom: 0,
                         child: RoadEventBanner(assist: road),
                       ),
-                      const Positioned(
+                      Positioned(
                         top: 8,
                         left: 8,
                         child: Chip(
-                          avatar: Icon(Icons.circle, color: Colors.red, size: 14),
-                          label: Text('REC'),
+                          avatar: const Icon(
+                            Icons.circle,
+                            color: Colors.red,
+                            size: 14,
+                          ),
+                          label: Text(l.dashcamRecording),
                         ),
                       ),
                     ],
@@ -198,7 +202,10 @@ class _DashcamScreenState extends State<DashcamScreen>
                 onChanged: stats.setLaneDepartureAlert,
               ),
               const SizedBox(height: 8),
-              Text(l.dashcamLimits, style: Theme.of(context).textTheme.bodySmall),
+              Text(
+                l.dashcamLimits,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               const SizedBox(height: 16),
               _Clips(title: l.dashcamLocked, files: cam.lockedClips, cam: cam),
               _Clips(title: l.dashcamRecent, files: cam.loopClips, cam: cam),
@@ -222,10 +229,13 @@ class _LeadInfo extends StatelessWidget {
       builder: (context, _) {
         final l = context.l10n;
         final lead = assist.lead;
-        final text = assist.error ??
+        final text =
+            assist.error ??
             (lead == null
                 ? l.roadNoLead
-                : l.roadLeadInfo(distanceFromWidth(lead.width).round().toString()));
+                : l.roadLeadInfo(
+                    distanceFromWidth(lead.width).round().toString(),
+                  ));
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: 4),
           child: Text(

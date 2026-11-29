@@ -107,7 +107,6 @@ class _SafeAdPanelState extends State<SafeAdPanel> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final ads = context.watch<AdService>();
-    final english = context.l10n.localeName != 'ja';
     if (!_foreground) return const SizedBox.shrink();
 
     if (widget.settingsSelected &&
@@ -122,20 +121,14 @@ class _SafeAdPanelState extends State<SafeAdPanel> with WidgetsBindingObserver {
                   ? null
                   : () => ads.openPrivacyOptions(canPresent: () => _canPresent),
               icon: const Icon(Icons.privacy_tip_outlined),
-              label: Text(english ? 'Ad privacy choices' : '広告のプライバシー設定'),
+              label: Text(context.l10n.adPrivacySettings),
             ),
             Text(
               !widget.idle
-                  ? (english
-                        ? 'Stop monitoring and timers to change these settings.'
-                        : '検知とタイマーを停止すると変更できます。')
+                  ? context.l10n.adPrivacyBusy
                   : ads.hasError
-                  ? (english
-                        ? 'Ad settings could not load. Tap to retry. Monitoring still works.'
-                        : '広告の設定を読み込めませんでした。タップで再試行できます。検知は使えます。')
-                  : (english
-                        ? 'You can use monitoring without opening this form.'
-                        : 'この画面を開かなくても検知は使えます。'),
+                  ? context.l10n.adPrivacyLoadError
+                  : context.l10n.adPrivacyOptional,
               style: Theme.of(context).textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),

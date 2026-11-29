@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_language.dart';
 
 import '../services/sleep_time_log_service.dart';
 import '../theme/app_theme.dart';
@@ -70,16 +72,22 @@ class _SleepTimeCardState extends State<SleepTimeCard> {
     // 23:00 に寝て 6:30 に起きた → 寝たのは前の晩。
     if (!bed.isBefore(wake)) bed = bed.subtract(const Duration(days: 1));
     final ok = await log.add(bed: bed, wake: wake);
+    if (!mounted) return;
     setState(() {
       _message = ok
-          ? '記録しました。${_fmtHours(wake.difference(bed).inMinutes / 60)}'
-          : '時刻の組み合わせがおかしいようです。';
+          ? context.l10n.sleepTimeSaved(
+              _fmtHours(wake.difference(bed).inMinutes / 60),
+            )
+          : context.l10n.sleepTimeInvalid;
     });
   }
 
-  static String _fmtHours(double h) => '${h.toStringAsFixed(1)}時間';
-  static String _two(int n) => n.toString().padLeft(2, '0');
-  static String _fmtTod(TimeOfDay t) => '${_two(t.hour)}:${_two(t.minute)}';
+  String _fmtHours(double h) => context.l10n.sleepDurationHours(
+    NumberFormat.decimalPatternDigits(
+      locale: context.l10n.localeName,
+      decimalDigits: 1,
+    ).format(h),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -96,29 +104,32 @@ class _SleepTimeCardState extends State<SleepTimeCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('睡眠時間', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.sleepTimeTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '寝た時刻と起きた時刻だけを記録します。日中の眠気が「寝不足」の'
-              'せいかを、あとから自分で確かめるためのものです。診断ではありません。',
+              context.l10n.sleepTimeHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
             _PickRow(
-              label: '起きた日',
-              value:
-                  '${_wakeDate.month}/${_wakeDate.day}',
+              label: context.l10n.wakeDate,
+              value: MaterialLocalizations.of(
+                context,
+              ).formatShortDate(_wakeDate),
               onTap: _pickDate,
             ),
             _PickRow(
-              label: '寝た時刻',
-              hint: '起きた時刻より遅ければ前の晩として扱います',
-              value: _fmtTod(_bed),
+              label: context.l10n.bedtime,
+              hint: context.l10n.bedtimeHint,
+              value: _bed.format(context),
               onTap: () => _pickTime(true),
             ),
             _PickRow(
-              label: '起きた時刻',
-              value: _fmtTod(_wake),
+              label: context.l10n.sleepWakeTime,
+              value: _wake.format(context),
               onTap: () => _pickTime(false),
             ),
             const SizedBox(height: 10),
@@ -134,7 +145,7 @@ class _SleepTimeCardState extends State<SleepTimeCard> {
                     ),
                   ),
                   onPressed: _save,
-                  child: const Text('記録する'),
+                  child: Text(context.l10n.saveEntry),
                 ),
                 const SizedBox(width: 12),
                 if (_message != null)
@@ -152,8 +163,11 @@ class _SleepTimeCardState extends State<SleepTimeCard> {
             Center(
               child: Text(
                 avg == null
-                    ? 'まだ記録がありません。'
-                    : '7日平均 ${_fmtHours(avg)}（$counted日ぶん）',
+                    ? context.l10n.historyEmpty
+                    : context.l10n.sleepWeeklyAverage(
+                        _fmtHours(avg),
+                        context.l10n.logDayCount(counted),
+                      ),
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),
@@ -166,9 +180,9 @@ class _SleepTimeCardState extends State<SleepTimeCard> {
                     children: [
                       Expanded(
                         child: Text(
-                          '${e.wake.month}/${e.wake.day}  '
-                          '${_two(e.bed.hour)}:${_two(e.bed.minute)} → '
-                          '${_two(e.wake.hour)}:${_two(e.wake.minute)}  '
+                          '${MaterialLocalizations.of(context).formatShortDate(e.wake)}  '
+                          '${TimeOfDay.fromDateTime(e.bed).format(context)} → '
+                          '${TimeOfDay.fromDateTime(e.wake).format(context)}  '
                           '${_fmtHours(e.hours)}',
                           style: Theme.of(context).textTheme.bodyMedium,
                           overflow: TextOverflow.ellipsis,
@@ -176,7 +190,7 @@ class _SleepTimeCardState extends State<SleepTimeCard> {
                       ),
                       IconButton(
                         icon: const Icon(Icons.delete_outline, size: 20),
-                        tooltip: '消す',
+                        tooltip: context.l10n.deleteEntry,
                         onPressed: () => log.remove(e),
                       ),
                     ],
@@ -204,25 +218,22 @@ class _PickRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = AppColors.of(context);
     return ListTile(
       contentPadding: EdgeInsets.zero,
       dense: true,
       title: Text(label),
-      subtitle: hint == null ? null : Text(hint!),
-      trailing: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-        decoration: BoxDecoration(
-          color: c.surface2,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: c.border),
-        ),
-        child: Text(
-          value,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            fontFeatures: const [FontFeature.tabularFigures()],
+      trailing: const Icon(Icons.chevron_right),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            value,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
-        ),
+          if (hint != null) Text(hint!),
+        ],
       ),
       onTap: onTap,
     );
@@ -239,7 +250,7 @@ class _WeekBars extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
-    const labels = ['日', '月', '火', '水', '木', '金', '土'];
+    final weekday = DateFormat.E(context.l10n.localeName);
     final today = DateTime.now();
     return Column(
       children: [
@@ -276,10 +287,9 @@ class _WeekBars extends StatelessWidget {
             for (var i = 0; i < hours.length; i++)
               Expanded(
                 child: Text(
-                  labels[today
-                      .subtract(Duration(days: hours.length - 1 - i))
-                      .weekday %
-                      7],
+                  weekday.format(
+                    DateUtils.addDaysToDate(today, i - hours.length + 1),
+                  ),
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 10, color: c.textDim),
                 ),

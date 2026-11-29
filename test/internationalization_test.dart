@@ -9,18 +9,30 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:inemuri_guard/l10n/app_language.dart';
 import 'package:inemuri_guard/screens/detect_screen.dart';
+import 'package:inemuri_guard/screens/improve_screen.dart';
+import 'package:inemuri_guard/screens/log_screen.dart';
+import 'package:inemuri_guard/screens/nap_screen.dart';
+import 'package:inemuri_guard/screens/settings_screen.dart';
 import 'package:inemuri_guard/screens/terms_gate.dart';
 import 'package:inemuri_guard/services/alarm_service.dart';
 import 'package:inemuri_guard/services/alert_coordinator.dart';
 import 'package:inemuri_guard/services/breathing_detector.dart';
+import 'package:inemuri_guard/services/car_trigger.dart';
 import 'package:inemuri_guard/services/device_readiness.dart';
 import 'package:inemuri_guard/services/drowsiness_detector.dart';
+import 'package:inemuri_guard/services/hydration_service.dart';
 import 'package:inemuri_guard/services/nap_timer_service.dart';
 import 'package:inemuri_guard/services/notification_service.dart';
+import 'package:inemuri_guard/services/pomodoro_service.dart';
+import 'package:inemuri_guard/services/purchase_service.dart';
+import 'package:inemuri_guard/services/sleep_log_service.dart';
+import 'package:inemuri_guard/services/sleep_time_log_service.dart';
 import 'package:inemuri_guard/services/stats_service.dart';
 import 'package:inemuri_guard/widgets/first_use_card.dart';
 import 'package:inemuri_guard/widgets/sensitivity_control.dart';
 import 'package:inemuri_guard/widgets/wake_up_overlay.dart';
+
+import 'fake_scheduler.dart';
 
 class _Detector extends DrowsinessDetector {
   @override
@@ -43,6 +55,8 @@ class _Detector extends DrowsinessDetector {
 class _Alarm extends ChangeNotifier implements AlarmService {
   int previews = 0;
   @override
+  AlarmTone tone = AlarmTone.chime;
+  @override
   bool useTorch = false;
   @override
   Future<void> preview() async => previews++;
@@ -56,8 +70,9 @@ Widget localized(Widget home, {double textScale = 1}) => MaterialApp(
   localeListResolutionCallback: (locales, _) =>
       AppLanguage.resolve(locales ?? []),
   builder: (context, child) => MediaQuery(
-    data: MediaQuery.of(context)
-        .copyWith(textScaler: TextScaler.linear(textScale)),
+    data: MediaQuery.of(
+      context,
+    ).copyWith(textScaler: TextScaler.linear(textScale)),
     child: child!,
   ),
   home: home,
@@ -126,6 +141,88 @@ void main() {
   }
 
   for (final code in ['en', 'pt']) {
+    testWidgets('$code secondary tabs render in the selected language', (
+      tester,
+    ) async {
+      tester.binding.platformDispatcher.localesTestValue = [Locale(code)];
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final scheduler = FakeScheduler();
+      final stats = StatsService();
+      await stats.bumpAlarm('目の開閉');
+
+      for (final (screen, expected) in [
+        (
+          const SettingsScreen(),
+          code == 'pt' ? 'Configurações de detecção' : 'Detection settings',
+        ),
+        (
+          const NapScreen(),
+          code == 'pt' ? 'Timer de cochilo rápido' : 'Power nap timer',
+        ),
+        (
+          const LogScreen(),
+          code == 'pt' ? 'Movimento das pálpebras' : 'Eyelid movement',
+        ),
+        (
+          const ImproveScreen(),
+          code == 'pt'
+              ? 'Reduzir a sonolência durante o dia'
+              : 'Reduce daytime sleepiness',
+        ),
+      ]) {
+        await tester.pumpWidget(
+          KeyedSubtree(
+            key: ValueKey(screen.runtimeType),
+            child: MultiProvider(
+              providers: [
+                ChangeNotifierProvider.value(value: stats),
+                Provider(create: (_) => NotificationService()),
+                ChangeNotifierProvider<AlarmService>(create: (_) => _Alarm()),
+                ChangeNotifierProvider<DrowsinessDetector>(
+                  create: (_) => _Detector(),
+                ),
+                ChangeNotifierProvider(create: (_) => DeviceReadiness()),
+                ChangeNotifierProvider(create: (_) => CarTrigger()),
+                ChangeNotifierProvider(create: (_) => PurchaseService(stats)),
+                ChangeNotifierProvider(create: (_) => BreathingDetector()),
+                ChangeNotifierProvider(
+                  create: (_) => HydrationService(scheduler),
+                ),
+                ChangeNotifierProvider(create: (_) => NapTimerService()),
+                ChangeNotifierProvider(
+                  create: (_) => PomodoroService(scheduler),
+                ),
+                ChangeNotifierProvider(create: (_) => SleepLogService()),
+                ChangeNotifierProvider(create: (_) => SleepTimeLogService()),
+              ],
+              child: localized(Scaffold(body: screen)),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(expected), findsOneWidget);
+        if (screen is SettingsScreen) {
+          final l10n = AppLanguage.current;
+          final beta = find.text(l10n.experimentalFeatures);
+          await tester.scrollUntilVisible(beta, 300);
+          await tester.tap(beta);
+          await tester.pumpAndSettle();
+          final microphone = code == 'pt'
+              ? 'Iniciar detecção por microfone'
+              : 'Start microphone detection';
+          await tester.scrollUntilVisible(find.text(microphone), 200);
+          expect(find.text(microphone), findsOneWidget);
+        }
+        final japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff]');
+        final labels = tester.widgetList<Text>(find.byType(Text));
+        expect(
+          labels.map((label) => label.data ?? '').where(japanese.hasMatch),
+          isEmpty,
+        );
+      }
+    });
+
     testWidgets('$code first use, sound check, input recovery and stop', (
       tester,
     ) async {
@@ -182,7 +279,10 @@ void main() {
       );
       await tester.drag(find.byType(ListView), const Offset(0, 3000));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.byKey(const Key('watch-toggle')), 200);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('watch-toggle')),
+        200,
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.text(l.startMonitoring));
       await tester.pumpAndSettle();
@@ -211,7 +311,10 @@ void main() {
       expect(detector.inputStalled, false);
       await tester.drag(find.byType(ListView), const Offset(0, 3000));
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(find.byKey(const Key('watch-toggle')), 200);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('watch-toggle')),
+        200,
+      );
       await tester.pumpAndSettle();
       await tester.runAsync(() async {
         final render =
@@ -219,8 +322,9 @@ void main() {
                 as RenderRepaintBoundary;
         final image = await render.toImage(pixelRatio: 1);
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
-        await File('build/$code-monitor-preview.png')
-            .writeAsBytes(data!.buffer.asUint8List());
+        await File(
+          'build/$code-monitor-preview.png',
+        ).writeAsBytes(data!.buffer.asUint8List());
         image.dispose();
       });
       await tester.tap(find.text(l.stopMonitoring));
@@ -234,6 +338,33 @@ void main() {
       device.dispose();
     });
   }
+
+  test('legacy and new sleep notes follow the language at display time', () {
+    final pt = lookupAppLocalizations(const Locale('pt'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    for (final note in ['10分', '10']) {
+      final entry = SleepEvent(
+        time: DateTime(2026, 11, 29),
+        type: SleepEventType.nap,
+        note: note,
+      );
+      expect(entry.displayLabel(pt), 'Cochilo planejado · 10 min');
+      expect(entry.displayLabel(en), 'Planned nap · 10 min');
+      expect(entry.note, note);
+    }
+    for (final note in ['姿勢の傾き', 'posture']) {
+      final entry = SleepEvent(
+        time: DateTime(2026, 11, 29),
+        type: SleepEventType.detected,
+        note: note,
+      );
+      expect(
+        entry.displayLabel(pt),
+        'Detectado pelo app · Inclinação da cabeça',
+      );
+      expect(entry.displayLabel(en), 'Detected by the app · Head tilt');
+    }
+  });
 
   testWidgets('system language change retains first-use progress', (
     tester,

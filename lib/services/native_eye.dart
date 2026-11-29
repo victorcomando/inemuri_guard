@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../l10n/app_language.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -54,7 +55,7 @@ class NativeEye {
   /// 呼び出し側で鳴らさない判断をすること）。
   /// [onReading] は瞼の値が要る側だけ渡す。
   static Future<void> start({
-    String notificationText = '動作中',
+    String? notificationText,
     bool useBackCamera = false,
     void Function(bool face, double? left, double? right)? onReading,
     void Function(double pitch, double yaw, double roll)? onPose,
@@ -68,7 +69,7 @@ class NativeEye {
     try {
       if (onReading != null) _attach(onReading, onPose, onFailed);
       await _method.invokeMethod('start', {
-        'text': notificationText,
+        'text': notificationText ?? AppLanguage.current.running,
         'back': useBackCamera,
       });
       _running = true;
@@ -108,7 +109,7 @@ class NativeEye {
         }
       },
       onError: (Object err) {
-        onFailed?.call('カメラ入力が停止しました');
+        onFailed?.call(AppLanguage.current.cameraStreamStopped);
       },
     );
   }

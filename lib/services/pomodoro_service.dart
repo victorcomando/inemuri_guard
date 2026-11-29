@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../l10n/app_language.dart';
+
 import 'notification_scheduler.dart';
 import 'screen_wake.dart';
 
@@ -133,8 +135,12 @@ class PomodoroService extends ChangeNotifier {
   Future<void> _scheduleEnd() => _scheduler.scheduleAt(
     id: NotificationIds.pomodoro,
     channel: NotificationChannels.pomodoro,
-    title: phase == PomoPhase.work ? '作業時間が終わりました' : '休憩が終わりました',
-    body: phase == PomoPhase.work ? '休憩に入りましょう。' : '次の作業へ。',
+    title: phase == PomoPhase.work
+        ? AppLanguage.current.pomodoroWorkEndedTitle
+        : AppLanguage.current.pomodoroBreakEndedTitle,
+    body: phase == PomoPhase.work
+        ? AppLanguage.current.pomodoroWorkEndedBody
+        : AppLanguage.current.pomodoroBreakEndedBody,
     at: endsAt!,
   );
 

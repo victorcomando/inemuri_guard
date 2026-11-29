@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../l10n/app_language.dart';
 
 import '../services/alarm_service.dart';
 
@@ -9,25 +10,34 @@ class ToneRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text('アラーム音', style: Theme.of(context).textTheme.bodyMedium),
-        const Spacer(),
+        Text(
+          context.l10n.alarmTone,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            DropdownButton<AlarmTone>(
-              value: alarm.tone,
-              underline: const SizedBox(),
-              items: AlarmTone.values
-                  .map((t) => DropdownMenuItem(value: t, child: Text(t.label)))
-                  .toList(),
-              onChanged: (t) {
-                if (t != null) alarm.setTone(t);
-              },
+            Expanded(
+              child: DropdownButton<AlarmTone>(
+                isExpanded: true,
+                value: alarm.tone,
+                underline: const SizedBox(),
+                items: [
+                  for (final tone in AlarmTone.values)
+                    DropdownMenuItem(
+                      value: tone,
+                      child: Text(tone.label(context.l10n)),
+                    ),
+                ],
+                onChanged: (tone) {
+                  if (tone != null) alarm.setTone(tone);
+                },
+              ),
             ),
             IconButton(
-              tooltip: '音を確認',
+              tooltip: context.l10n.alarmTonePreview,
               icon: const Icon(Icons.play_circle_outline),
               onPressed: alarm.preview,
             ),
@@ -37,5 +47,3 @@ class ToneRow extends StatelessWidget {
     );
   }
 }
-
-

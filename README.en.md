@@ -18,19 +18,18 @@
 - Provides an Android workflow that checks code, runs tests, builds an APK and
   publishes tagged prereleases with checksums.
 
-Some upstream screens still contain hard-coded Japanese text, including parts
-of Settings, History, Habits, Nap and purchases. Localization is partial. Full
-terms remain in English and the privacy policy in Japanese. Device testing is
-still required. Evaluation APKs use development signing unless a private signing
-configuration is provided; a later signing-key change can require reinstalling
-and losing local data. See [Portuguese fork notes](docs/FORK.pt-BR.md).
+App screens, reminders and Android notifications are available in Portuguese,
+English and Japanese. The upstream terms and privacy policy open in English
+when the app is set to Portuguese. Evaluation APKs use development signing
+unless a private signing configuration is provided. A later signing-key change
+can require reinstalling and losing local data. See [Portuguese fork notes](docs/FORK.pt-BR.md).
 
 ## Original application
 
 An Android app that **watches your eyelids and head posture through the camera and wakes you when signs of drowsiness persist** — on a desk or on the passenger seat.
 Monitoring frames are processed on your device. When it rings, open your eyes, say a word, or press a button. Optional services can use the network; see Privacy below.
 
-[Japanese README](README.ja.md) · [Google Play](https://play.google.com/store/apps/details?id=com.stop.sleeping) · [Web version](https://inemuri.toriumis.com/app/) ([repo](https://github.com/toriumib/inemuri-web)) · [Terms](https://inemuri.toriumis.com/en/terms/) · [Privacy](https://inemuri.toriumis.com/app/privacy/) (Japanese)
+[Japanese README](README.ja.md) · [Google Play](https://play.google.com/store/apps/details?id=com.stop.sleeping) · [Web version](https://inemuri.toriumis.com/app/) ([repo](https://github.com/toriumib/inemuri-web)) · [Terms](https://inemuri.toriumis.com/en/terms/) · [Privacy](https://inemuri.toriumis.com/app/privacy/en/)
 
 Licensed under **Apache-2.0** ([LICENSE](LICENSE)). Made by Studio Toriumi.
 

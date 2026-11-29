@@ -232,7 +232,7 @@
   "termsAsIsTitle": "Provided as is",
   "termsAsIsBody": "Accuracy and continued availability are not guaranteed. Purchases and refunds follow Google Play’s rules.",
   "termsFull": "Full terms",
-  "privacyLink": "Privacy policy (Japanese)",
+  "privacyLink": "Privacy policy",
   "agreeStart": "Agree and start",
   "termsRequired": "You must agree to use the app.",
   "voiceStopTitle": "Stop by voice",
@@ -352,5 +352,384 @@
   "placementTitle": "Where you use it",
   "roadUserAhead": "Person or rider ahead. Pay attention.",
   "roadUserToggle": "Pedestrians and riders (experimental)",
-  "roadUserHelp": "Off by default. Looks across the full image for pedestrians, bicycles and motorcycles near the center ahead, without a network connection. May miss distant vehicles more often than the normal zoomed view. Not a collision prediction; misses and false alerts are possible. Change this before recording starts."
+  "roadUserHelp": "Off by default. Looks across the full image for pedestrians, bicycles and motorcycles near the center ahead, without a network connection. May miss distant vehicles more often than the normal zoomed view. Not a collision prediction; misses and false alerts are possible. Change this before recording starts.",
+  "termsLink": "Terms of use",
+  "aboutDrivingBody": "The driver remains responsible for paying attention and driving safely. The app cannot serve as a driver-assistance or safety system. It may miss signs of drowsiness or sound an alert while you are awake. The operator assumes no responsibility for accidents or damages resulting from relying on the app’s operation, failure to operate or display. Avoid using the phone while driving. Secure it where it does not obstruct your view or the controls, and follow local traffic laws. If you feel sleepy, pull over safely and rest, regardless of what the app shows.",
+  "aboutDrivingTitle": "Using the app in a vehicle",
+  "aboutBody": "The camera checks eyelid closure and head tilt on the device. When signs of drowsiness persist, the app alerts you with sound, vibration, the screen or the flashlight. It does not send camera footage or record microphone audio. Video is saved locally only when you start the rear-camera dashcam yourself.\n\nIf enabled in car mode, speed-limit alerts send an approximate area (about 2 km on each side) to an OpenStreetMap server to look up the limit.\n\nVoice commands use the phone’s speech recognition, which may process audio outside the device while the alarm rings. You can turn this off in Settings.\n\nThe app is an aid and cannot replace sleep, medical care or a safety system. Low light, glasses, sunglasses, masks and head angle can cause missed detections and false alarms. Talk to a healthcare professional if severe drowsiness persists.",
+  "aboutTitle": "About this app",
+  "developerEnabled": "Developer mode enabled. Ads are hidden.",
+  "developerPassphraseWrong": "Incorrect passphrase",
+  "enableAction": "Enable",
+  "cancelAction": "Cancel",
+  "developerPassphrase": "Passphrase",
+  "developerMode": "Developer mode",
+  "supportCoffeeHint": "Open Buy Me a Coffee",
+  "supportCoffee": "Buy the developer a coffee ☕",
+  "supportPostHint": "Share your thoughts",
+  "supportPost": "Post on 𝕏",
+  "supportShareHint": "Send it to friends through your messaging apps",
+  "supportShare": "Share the app",
+  "supportReviewHint": "Rate the app on Google Play",
+  "supportReview": "Write a review",
+  "supportHint": "Sharing the app helps keep development going.",
+  "supportTitle": "Support the app",
+  "premiumPurchaseFailed": "Purchase failed: {error}",
+  "@premiumPurchaseFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumRestore": "Restore purchases",
+  "premiumStoreUnavailable": "Could not connect to the store. Try again in a moment.",
+  "premiumUnavailable": "This product is not yet available.",
+  "premiumBuy": "Get Premium · {price}",
+  "@premiumBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumLegacy": "Previous purchases of ad removal or themes already include Premium.",
+  "premiumAllThemes": "Unlock every theme",
+  "premiumNoAds": "Remove ads from the history screen",
+  "premiumHint": "Pay once for permanent access. Wake-up features remain free.",
+  "premiumPurchased": "You already own Premium. Thank you!",
+  "premiumTitle": "Premium",
+  "comingSoon": "Coming soon",
+  "themeApply": "Apply",
+  "themePremiumHint": "Paid themes are included in Premium. All themes follow your device’s light or dark setting.",
+  "themeFollowsSystem": "All themes follow your device’s light or dark setting.",
+  "themeTitle": "Theme",
+  "watchBridgeLimitations": "This screen cannot verify connection or delivery. Outside Wear OS, forwarding depends on the watch manufacturer. If the watch shows a Stop action, you can use it to stop the alarm. Swiping away the notification leaves the alarm running.",
+  "watchBridgeTroubleshooting": "If it does not arrive, allow this app’s notifications in your watch’s companion app. Check the connection and whether Silent or Do Not Disturb mode is on. Some watches need an option to forward notifications while the phone is in use.",
+  "watchBridgeTestFailed": "Could not send the notification. Check notification permission on your phone.",
+  "watchBridgeTestSent": "Test notification sent. Check if your watch vibrated. Your phone may vibrate too.",
+  "watchBridgeTest": "Test watch notification",
+  "watchBridgeToggleHint": "Turning this off leaves phone vibration and sound unchanged.",
+  "watchBridgeToggle": "Forward alerts to the watch",
+  "watchBridgeHint": "Alerts are forwarded to compatible watches, which can vibrate according to their settings. Wear OS does not require a separate watch app.",
+  "watchBridgeTitle": "Send alerts to your smartwatch",
+  "settingsRearCameraHint": "Position the screen facing away from you so the rear camera can see your face.{flashHint} Leave this off when using the app at your desk.",
+  "@settingsRearCameraHint": {
+    "placeholders": {
+      "flashHint": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRearCamera": "Use the rear camera for monitoring",
+  "experimentalFeaturesHint": "These features may not work on every device or in every situation.",
+  "experimentalFeatures": "Experimental features (beta)",
+  "carOtherShortcuts": "Other shortcuts: add the app tile to Quick Settings to start with one tap. Attach an NFC tag (URI: inemuri://start) to your mount to open the app. Automation apps can use com.stop.sleeping.START.",
+  "carActivityPermission": "Activity recognition permission is required.",
+  "carDetectDrivingHint": "Activity recognition detects when you enter a vehicle. It cannot distinguish a car from a bus or train, so you may also get a notification on public transport. Location access is not used.",
+  "carDetectDriving": "Start when driving is detected (experimental)",
+  "disconnect": "Disconnect",
+  "carStartOnConnect": "Start when {device} connects",
+  "@carStartOnConnect": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "carSelectBluetooth": "Select your car stereo. Location access is not used.",
+  "carStartBluetooth": "Start when car Bluetooth connects",
+  "carAutoStartHint": "When the app detects that you are in the car, it opens and starts monitoring if the phone is locked. If the phone is unlocked, tap the notification to start. Monitoring stops when you get out.",
+  "carAutoStart": "Start monitoring when you get in the car",
+  "carChooseAudio": "Which device is your car stereo?",
+  "carNoPairedDevices": "No paired Bluetooth devices found. Pair your phone with the car in device settings and grant Bluetooth access.",
+  "settingsFlashAlarmHint": "Sound and vibration still work with this option off. Leave it off if flashing lights bother you.",
+  "settingsFlashAlarm": "Flash the screen during an alarm",
+  "settingsIlluminateHint": "If the app cannot find your face in the dark, the screen brightens to light it. The brightness returns to normal when your face is detected.",
+  "settingsIlluminate": "Light up the screen in the dark",
+  "settingsStartOnOpenHint": "Opening the app starts the camera.",
+  "settingsStartOnOpen": "Start monitoring when the app opens",
+  "settingsDetection": "Detection settings",
+  "breathingPermissionHint": "Could not start the microphone. Allow microphone access in Settings.",
+  "breathingStart": "Start microphone detection",
+  "secondUnit": "s",
+  "breathingThreshold": "How long before the alarm sounds?",
+  "breathingRegularFor": "Time with regular breathing",
+  "breathingVolume": "Sound level",
+  "breathingSensorHint": "Detects sustained, quiet, regular breathing sounds. You can use it with the camera.",
+  "breathingSensorTitle": "Breathing sensor (microphone)",
+  "hourOfDay": "{hour}:00",
+  "@hourOfDay": {
+    "placeholders": {
+      "hour": {
+        "type": "int"
+      }
+    }
+  },
+  "hydrationTimingHint": "Battery-saving features may delay or suppress reminders. If reminders don’t arrive, check this app’s battery optimization settings.",
+  "hydrationHours": "Reminder hours",
+  "shortMinutes": "{minutes} min",
+  "@shortMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "intervalLabel": "Interval",
+  "hydrationToggle": "Remind me to drink water",
+  "hydrationHint": "Mild dehydration can worsen drowsiness and fatigue. Reminders suggest taking a sip at set intervals, even while the app is closed.",
+  "hydrationNext": "Next reminder around {time}{day}",
+  "@hydrationNext": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "hydrationInvalidHours": "Set the start time earlier than the end time.",
+  "pomodoroNotificationHint": "If a session ends while you use another app, you’ll get a notification. Battery-saving features can delay it by a few minutes.",
+  "longer": "Longer",
+  "shorter": "Shorter",
+  "minuteUnit": "min",
+  "pomodoroBreak": "Break",
+  "pomodoroWork": "Work",
+  "resetAction": "Reset",
+  "pauseAction": "Pause",
+  "resumeAction": "Resume",
+  "startAction": "Start",
+  "pomodoroRound": "Round {round}",
+  "@pomodoroRound": {
+    "placeholders": {
+      "round": {
+        "type": "int"
+      }
+    }
+  },
+  "pomodoroHint": "Alternating work and breaks can help you stay focused and notice when you get sleepy. The app alerts you at the end of a session. Start the next session manually.",
+  "pomodoroBreakDone": "Break is complete. Tap Start to work again.",
+  "pomodoroWorkDone": "Work is complete. Tap Start for your break.",
+  "pomodoroOnBreak": "On a break",
+  "pomodoroPaused": "Paused",
+  "pomodoroWorking": "Working",
+  "pomodoroIdle": "Tap Start to begin working",
+  "pomodoroBreakEndedMessage": "Break time is over. Start the next work session.",
+  "pomodoroWorkEndedMessage": "Work time is over. Take a break.",
+  "adPrivacyOptional": "You can use monitoring without opening these settings.",
+  "adPrivacyLoadError": "Could not load ad settings. Tap to try again. Monitoring is available.",
+  "adPrivacyBusy": "Stop monitoring and timers to change these settings.",
+  "adPrivacySettings": "Ad privacy settings",
+  "detectionHistory": "Detection history",
+  "alarmTonePreview": "Preview sound",
+  "alarmTone": "Alarm sound",
+  "improveDisclaimer": "This is general health information and cannot replace individual diagnosis or treatment. Results vary. If daytime sleepiness persists despite improving your sleep habits, talk to a healthcare professional. A condition such as sleep apnea may need treatment.",
+  "improveCbtBody": "The American Academy of Sleep Medicine recommends CBT-I as first-line treatment for chronic insomnia. A meta-analysis found that participants fell asleep about 19 minutes sooner and spent about 26 fewer minutes awake during the night. Benefits persisted after treatment and have been reported to be comparable to or greater than those of sleeping pills, with longer-lasting effects.",
+  "improveCbtTitle": "CBT-I for persistent insomnia",
+  "improveShortNapBody": "In one study, a 10-minute nap improved sleepiness, fatigue and cognitive performance immediately, with benefits lasting up to 155 minutes. A nap can help when you feel sleepy, but cannot make up for lost nighttime sleep.",
+  "improveShortNap": "Take a 10-minute nap when you feel sleepy",
+  "improveAasmSource": "AASM clinical practice guideline (Edinger JD et al., J Clin Sleep Med. 2021;17(2):255–262)",
+  "improveBedForSleepBody": "Working or using your phone in bed can train your brain to associate it with being awake. If you have been unable to fall asleep for about 20 minutes, get out of bed for a while. This is stimulus control, a core CBT-I technique.",
+  "improveBedForSleep": "Use your bed for sleep",
+  "improveMorningLightSource": "General advice on how light affects the body clock, included in the AASM guideline’s sleep habits guidance.",
+  "improveMorningLightBody": "Bright morning light shifts your body clock earlier, which can help you fall asleep earlier at night. Spend a few minutes by a window, or go outside for a short walk to get brighter light.",
+  "improveMorningLight": "Get light within an hour of waking up",
+  "improveCaffeineBody": "In a meta-analysis, caffeine shortened total sleep by 45 minutes on average and delayed sleep onset by about nine minutes. The estimated cutoff for one coffee (about 107 mg of caffeine) was 8.8 hours before bed. For an 11 p.m. bedtime, that is around 2 p.m.",
+  "improveCaffeine": "Avoid caffeine about nine hours before bed",
+  "improveWakeScheduleBody": "A consistent wake-up time helps stabilize your body clock more than a fixed bedtime. Sleeping in on weekends can produce a jet-lag effect and make Monday sleepiness worse.",
+  "improveWakeSchedule": "Wake up at the same time every day",
+  "improveInsomniaIntro": "Research shows that sleep hygiene alone does not provide enough clinical improvement for chronic insomnia. If trouble sleeping persists, look for a healthcare professional who offers cognitive behavioral therapy for insomnia (CBT-I).",
+  "improveIntro": "These habits are supported by research. You can find the sources below.",
+  "improveTitle": "Reduce daytime sleepiness",
+  "deleteEntry": "Delete this entry",
+  "historyEmpty": "No entries yet.",
+  "historyRetention": "Entries are saved only on this device and removed automatically after about 90 days.",
+  "historyTitle": "History",
+  "logDrivingWarning": "Drowsy driving can be life-threatening. Avoid driving until you know the cause, and seek medical advice promptly.",
+  "logSymptomsHint": "Check what applies to help you describe it during an appointment. The number of checked items does not indicate a condition.",
+  "logSymptoms": "Symptoms to mention",
+  "logDiagnosisDisclaimer": "The app keeps a record of your observations. It cannot diagnose a health condition.",
+  "logConsiderCareHint": "Daytime drowsiness has continued for several days. It can be related to treatable conditions such as sleep apnea, narcolepsy, diabetes, hypothyroidism or anemia.\n\nTalk to a sleep clinic or your primary care provider. Showing this log can help you explain when and how often you get sleepy.",
+  "logConsiderCare": "Consider talking to a healthcare professional",
+  "logHourDistribution": "Episodes by time of day (last 30 days)",
+  "logAroundHour": "Around {time}",
+  "@logAroundHour": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "logPeakHour": "Most common time",
+  "logEpisodeCount": "{count, plural, one{1 episode} other{{count} episodes}}",
+  "@logEpisodeCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logReportedCount": "Episodes noticed by others in the past two weeks",
+  "logDayCount": "{count, plural, one{1 day} other{{count} days}}",
+  "@logDayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "logAffectedDays": "Days with drowsiness in the past two weeks",
+  "logWeekEpisodes": "Drowsiness episodes this week",
+  "logPatterns": "Patterns",
+  "logSaved": "Entry saved",
+  "logReportedAction": "Someone noticed",
+  "logDrowsinessHint": "Tap below when someone tells you that you dozed off. You can record episodes the app did not detect.",
+  "logDrowsiness": "Record a drowsiness episode",
+  "gotIt": "Got it",
+  "napEasterEggBody": "You’ve napped for more than 30 minutes today.\n\nI’m Kuiya, an imaginary animal Hitoshi Matsumoto made up on the Japanese quiz show Gaki no Tsukai. I have a tail, dislike the number nine, and have no other special talents.\n\nSleeping only 30 minutes a day is a challenge for a rare group with unusual sleep traits. It isn’t something most people can safely copy.\n\nUse this app for short naps that help you wake up. Give yourself enough time to sleep at night, too.",
+  "napEasterEggTitle": "🦄 A note from Kuiya",
+  "napAnimalReveal": "{emoji} {animal} is here! {message}",
+  "@napAnimalReveal": {
+    "placeholders": {
+      "emoji": {
+        "type": "String"
+      },
+      "animal": {
+        "type": "String"
+      },
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "napGenericMessage": "Well rested? Good to see you.",
+  "napGenericAnimal": "Sleepy friend",
+  "napKoalaMessage": "You might feel a little groggy.",
+  "napKoala": "Koala",
+  "napOtterMessage": "You should feel the benefits soon.",
+  "napOtter": "Otter",
+  "napSquirrelMessage": "Just the right length!",
+  "napSquirrel": "Squirrel",
+  "napHamsterMessage": "Nice little nap!",
+  "napHamster": "Hamster",
+  "napResearchDisclaimer": "These studies involved small groups of healthy adults, so results vary. Naps cannot replace nighttime sleep. If severe daytime sleepiness persists, talk to a healthcare professional. A condition such as sleep apnea may need treatment.",
+  "napLongBody": "Sleep inertia temporarily slows judgment and reaction after waking. It tends to be stronger when you wake from deeper sleep. Keeping a workday nap short helps avoid that grogginess.",
+  "napLongTitle": "Longer naps can leave you groggy",
+  "napTenBestBody": "A study compared 5-, 10-, 20- and 30-minute naps in the same participants. Only the 10-minute nap immediately improved sleepiness, fatigue and cognitive performance, with benefits lasting up to 155 minutes. Five minutes provided little benefit. Benefits from 20 minutes took about 35 minutes to appear, and 30 minutes temporarily impaired performance after waking (sleep inertia).",
+  "napTenBestTitle": "Ten minutes gave the best results",
+  "napResearch": "Research behind the timer",
+  "recommended": "Recommended",
+  "napStart": "Start nap",
+  "napLength": "Nap length",
+  "timeRemaining": "Time remaining",
+  "napWakeTime": "Time to wake up",
+  "napPowerHint": "Research suggests that a short nap can improve daytime alertness and performance more than trying to push through sleepiness.",
+  "napPowerTitle": "Power nap timer",
+  "napThirtyEvidence": "May cause grogginess",
+  "napTwentyEvidence": "Benefits after about 35 minutes",
+  "napTenEvidence": "Benefits start immediately",
+  "napFiveEvidence": "Very little benefit",
+  "sleepWeeklyAverage": "7-day average: {duration} ({days})",
+  "@sleepWeeklyAverage": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "saveEntry": "Save entry",
+  "sleepWakeTime": "Wake-up time",
+  "bedtimeHint": "If bedtime is later than wake-up time, we count it as the previous night.",
+  "bedtime": "Bedtime",
+  "wakeDate": "Wake-up date",
+  "sleepTimeHint": "Record when you went to bed and when you woke up. Looking back can help you see if you may be getting too little sleep. This diary does not provide a diagnosis.",
+  "sleepTimeTitle": "Sleep duration",
+  "sleepDurationHours": "{hours} h",
+  "@sleepDurationHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepTimeInvalid": "Check the bedtime and wake-up time.",
+  "sleepTimeSaved": "Entry saved. {duration}",
+  "@sleepTimeSaved": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "skinSakuraHint": "Soft pinks inspired by a spring afternoon.",
+  "skinSakura": "Cherry blossom",
+  "skinForestHint": "A quiet forest retreat with soft greens.",
+  "skinForest": "Forest",
+  "skinMidnightHint": "A late-night desk with deep purple tones.",
+  "skinMidnight": "Midnight",
+  "skinPaperHint": "The default theme with a calm paper-and-ink palette.",
+  "skinPaper": "Paper",
+  "conditionRestlessLegs": "Restless legs syndrome",
+  "symptomRestlessLegsHint": "Your legs may feel uncomfortable while resting and feel better when you move them.",
+  "symptomRestlessLegs": "An urge to move my legs keeps me from falling asleep",
+  "conditionAnemia": "Anemia",
+  "conditionHypothyroidism": "Hypothyroidism",
+  "symptomFatigueHint": "Metabolic or blood-related conditions can sometimes explain these symptoms.",
+  "symptomFatigue": "I feel tired despite enough sleep, feel unusually cold or notice swelling",
+  "conditionDiabetes": "Diabetes",
+  "symptomThirstHint": "These general symptoms can occur alongside drowsiness.",
+  "symptomThirst": "I am very thirsty, urinate frequently or have lost weight",
+  "conditionHypersomnia": "Idiopathic hypersomnia",
+  "conditionNarcolepsy": "Narcolepsy",
+  "symptomSleepAttackHint": "You may fall asleep in situations where you would normally stay awake, such as talking or eating.",
+  "symptomSleepAttack": "I suddenly get overwhelmingly sleepy",
+  "symptomSleepParalysisHint": "You may be conscious but unable to move, or see or hear things that are not there.",
+  "symptomSleepParalysis": "I have sleep paralysis or hallucinations while falling asleep or waking up",
+  "symptomCataplexyHint": "Your knees may buckle or your jaw may go slack with a strong emotion. This is called cataplexy.",
+  "symptomCataplexy": "My muscles go weak when I laugh or get startled",
+  "conditionSleepApnea": "Sleep apnea",
+  "symptomMorningHeadacheHint": "This can happen when breathing is shallow during the night.",
+  "symptomMorningHeadache": "I wake up with a headache or a dry mouth",
+  "symptomSnoreHint": "What someone at home notices can be important. Tell your healthcare professional during the appointment.",
+  "symptomSnore": "I have been told that I snore loudly or stop breathing during sleep",
+  "symptomSeekCare": "Seek medical advice promptly",
+  "symptomDrivingHint": "Drowsy driving can be life-threatening. Avoid driving until you know what is causing the drowsiness.",
+  "symptomDriving": "I have felt drowsy or had a close call while driving",
+  "hydrationReminderBody": "Time for a sip of water.",
+  "pomodoroBreakEndedBody": "Start your next work session.",
+  "pomodoroWorkEndedBody": "Take a break.",
+  "pomodoroBreakEndedTitle": "Break time is over",
+  "pomodoroWorkEndedTitle": "Work time is over",
+  "logPlannedNap": "Planned nap",
+  "logReported": "Noticed by someone else",
+  "logDetected": "Detected by the app",
+  "cameraStreamStopped": "Camera input stopped",
+  "debugNotificationTest": "Notification test (dart-define)",
+  "settingsRearFlashHint": " The flashlight can also flash during an alarm.",
+  "hydrationTomorrow": " tomorrow",
+  "supportShareText": "Drowsiness Guard: camera-based drowsiness alerts and a nap timer. Try the English Web app and keep the page visible while using it.",
+  "loggedEyeClosure": "Eyelid movement",
+  "loggedHeadTilt": "Head tilt",
+  "loggedBreathing": "Sleep-like breathing",
+  "logEventWithDetail": "{label} · {detail}",
+  "@logEventWithDetail": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "readoutEyes": "Eyes",
+  "readoutClosed": "Closed",
+  "readoutFace": "Face",
+  "readoutAlerts": "Alerts",
+  "dashcamRecording": "Recording"
 }

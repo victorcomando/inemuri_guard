@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' show Color;
+import '../l10n/app_language.dart';
 
 import 'app_theme.dart';
 
@@ -10,41 +11,27 @@ import 'app_theme.dart';
 /// and activated in Play Console under exactly these IDs before they can be
 /// bought (IDs are permanent once published).
 enum AppSkin {
-  paper(
-    id: 'paper',
-    label: 'ペーパー',
-    description: '初期テーマ。紙とインクの落ち着いた配色',
-    productId: null,
-  ),
-  midnight(
-    id: 'midnight',
-    label: 'ミッドナイト',
-    description: '深夜の作業机。紫がかった暗い配色',
-    productId: 'skin_midnight',
-  ),
-  forest(
-    id: 'forest',
-    label: 'フォレスト',
-    description: '森の休憩所。緑を基調にした穏やかな配色',
-    productId: 'skin_forest',
-  ),
-  sakura(
-    id: 'sakura',
-    label: 'サクラ',
-    description: '春の昼下がり。淡いピンクの配色',
-    productId: 'skin_sakura',
-  );
+  paper(id: 'paper', productId: null),
+  midnight(id: 'midnight', productId: 'skin_midnight'),
+  forest(id: 'forest', productId: 'skin_forest'),
+  sakura(id: 'sakura', productId: 'skin_sakura');
 
-  const AppSkin({
-    required this.id,
-    required this.label,
-    required this.description,
-    required this.productId,
-  });
+  const AppSkin({required this.id, required this.productId});
 
   final String id;
-  final String label;
-  final String description;
+  String label(AppLocalizations l10n) => switch (this) {
+    AppSkin.paper => l10n.skinPaper,
+    AppSkin.midnight => l10n.skinMidnight,
+    AppSkin.forest => l10n.skinForest,
+    AppSkin.sakura => l10n.skinSakura,
+  };
+
+  String description(AppLocalizations l10n) => switch (this) {
+    AppSkin.paper => l10n.skinPaperHint,
+    AppSkin.midnight => l10n.skinMidnightHint,
+    AppSkin.forest => l10n.skinForestHint,
+    AppSkin.sakura => l10n.skinSakuraHint,
+  };
   final String? productId;
 
   bool get isFree => productId == null;

@@ -17,6 +17,12 @@ class TermsGate extends StatelessWidget {
   static const url = 'https://inemuri.toriumis.com/terms/';
   static const privacyUrl = 'https://inemuri.toriumis.com/app/privacy/';
 
+  static String termsUrlFor(String languageCode) =>
+      languageCode == 'ja' ? url : 'https://inemuri.toriumis.com/en/terms/';
+
+  static String privacyUrlFor(String languageCode) =>
+      languageCode == 'ja' ? privacyUrl : '${privacyUrl}en/';
+
   final VoidCallback onAccept;
   const TermsGate({super.key, required this.onAccept});
 
@@ -73,15 +79,11 @@ class TermsGate extends StatelessWidget {
                     spacing: 4,
                     children: [
                       TextButton(
-                        onPressed: () => _open(
-                          l.localeName == 'ja'
-                              ? url
-                              : 'https://inemuri.toriumis.com/en/terms/',
-                        ),
+                        onPressed: () => _open(termsUrlFor(l.localeName)),
                         child: Text(l.termsFull),
                       ),
                       TextButton(
-                        onPressed: () => _open(privacyUrl),
+                        onPressed: () => _open(privacyUrlFor(l.localeName)),
                         child: Text(l.privacyLink),
                       ),
                     ],
