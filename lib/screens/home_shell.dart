@@ -14,7 +14,6 @@ import '../services/drowsiness_detector.dart';
 import '../services/hydration_service.dart';
 import '../services/nap_timer_service.dart';
 import '../services/notification_service.dart';
-import '../services/nudge_service.dart';
 import '../services/pomodoro_service.dart';
 import '../services/sleep_log_service.dart';
 import '../services/stats_service.dart';
@@ -68,10 +67,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         context.read<DeviceReadiness>().refresh();
         _consumeShortcut();
         detector.handleAppResumed();
-        // 通知アクセスの許可画面から戻ってきた場合をここでも拾う。
-        // 設定タブを開いていないと気づけない作りだと、許可したのに
-        // 効いていない状態のまま放置される。
-        context.read<NudgeService>().refreshGranted();
         // 背面にいる間に区間が終わっていたら、ここで拾う。
         context.read<PomodoroService>().onForeground();
         // 水分補給の予約は「今日の残り＋明日」しか張っていない。
@@ -103,14 +98,6 @@ class _HomeShellState extends State<HomeShell> with WidgetsBindingObserver {
         _consumeShortcut();
       }
     });
-    // 「呼ばれたら起こす」の購読はここで始める。通知が来たら、居眠り検知と
-    // 同じ鳴らし方（こっそりモードの段階的な強め方）に乗せる。
-    context.read<NudgeService>().load(
-      onNudge: (app) {
-        if (!mounted) return;
-        context.read<AlertCoordinator>().requestNudge(app);
-      },
-    );
     // アプリの外から止める道（音量キー・ホーム／履歴キー・通知の「止める」）。
     // 別のアプリを前に出したまま鳴ったとき、戻ってこなくても消せる。
     context.read<AlarmService>().onDismissRequested = _dismissFromOutside;

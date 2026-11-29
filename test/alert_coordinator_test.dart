@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:inemuri_guard/l10n/app_language.dart';
 import 'package:inemuri_guard/services/alert_coordinator.dart';
 import 'package:inemuri_guard/services/drowsiness_detector.dart';
 import 'package:inemuri_guard/services/breathing_detector.dart';
 import 'package:inemuri_guard/services/nap_timer_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('retains lower priority alert after higher priority clears', () async {
     final d = DrowsinessDetector();
     final b = BreathingDetector();
@@ -22,16 +25,14 @@ void main() {
       onEpisode: episodes.add,
     );
     b.alarmFiring = true;
-    alerts.requestNudge('テスト');
+    nap.phase = NapPhase.done;
+    nap.selectPreset(10);
     await Future<void>.delayed(Duration.zero);
-    expect(
-      alerts.active,
-      containsAll([AlertSource.breathing, AlertSource.nudge]),
-    );
-    expect(outputs.last, contains('寝息'));
+    expect(alerts.active, containsAll([AlertSource.breathing, AlertSource.nap]));
+    expect(outputs.last, AppLanguage.current.breathingReason);
     b.snooze();
     await Future<void>.delayed(Duration.zero);
-    expect(outputs.last, contains('テスト'));
+    expect(outputs.last, AppLanguage.current.napReason);
     expect(outputs, isNot(contains(null)));
     alerts.dismiss();
     await Future<void>.delayed(Duration.zero);
@@ -58,7 +59,8 @@ void main() {
           if (reason != null) await started.future;
         },
       );
-      alerts.requestNudge('テスト');
+      n.phase = NapPhase.done;
+      n.selectPreset(10);
       await Future<void>.delayed(Duration.zero);
       alerts.dismiss();
       await Future<void>.delayed(Duration.zero);
@@ -114,7 +116,6 @@ void main() {
       onUnresponsive: () => calls++,
     );
     b.alarmFiring = true;
-    alerts.requestNudge('x'); // 同期させる（寝息のアラームを拾わせる）
     await Future<void>.delayed(Duration.zero);
     final now = DateTime.now();
     alerts.checkUnresponsive(now.add(const Duration(seconds: 10)));
@@ -141,7 +142,6 @@ void main() {
       onUnresponsive: () => calls++,
     );
     b.alarmFiring = true;
-    alerts.requestNudge('x');
     await Future<void>.delayed(Duration.zero);
     alerts.checkUnresponsive(DateTime.now().add(const Duration(minutes: 5)));
     expect(calls, 0);

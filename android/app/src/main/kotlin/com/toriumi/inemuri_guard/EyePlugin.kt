@@ -96,26 +96,6 @@ class EyePlugin(private val context: Context, messenger: BinaryMessenger) {
                     result.success(true)
                 }
                 "isRunning" -> result.success(EyeService.isRunning)
-
-                // ── 通知で起こす（Slack/Teams/メール） ──
-                "nudgeIsGranted" -> result.success(NudgeListener.isEnabled(context))
-                "nudgeOpenSettings" -> {
-                    NudgeListener.openSettings(context); result.success(true)
-                }
-                "nudgeSetEnabled" -> {
-                    NudgeListener.enabled = call.argument<Boolean>("on") ?: false
-                    result.success(true)
-                }
-                // 電話アプリは端末ごとに違うので同じ名前を複数のパッケージに
-                // 割り当ててある。並べて見せるときは重複を落とす。
-                "nudgeApps" -> result.success(
-                    NudgeListener.WATCHED.values.distinct()
-                )
-                "nudgeSetFilter" -> {
-                    NudgeListener.senderFilter =
-                        call.argument<List<String>>("filter") ?: emptyList()
-                    result.success(true)
-                }
                 else -> result.notImplemented()
             }
         }
@@ -208,19 +188,6 @@ class EyePlugin(private val context: Context, messenger: BinaryMessenger) {
 
                 override fun onCancel(args: Any?) {
                     keysSink = null
-                }
-            }
-        )
-
-        // 通知で起こす側の流し口。目の値とは別の口にしてある。
-        EventChannel(messenger, "inemuri/nudge_events").setStreamHandler(
-            object : EventChannel.StreamHandler {
-                override fun onListen(args: Any?, sink: EventChannel.EventSink?) {
-                    NudgeListener.sink = { label -> main.post { sink?.success(label) } }
-                }
-
-                override fun onCancel(args: Any?) {
-                    NudgeListener.sink = null
                 }
             }
         )

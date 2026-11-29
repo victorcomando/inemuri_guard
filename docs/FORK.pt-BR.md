@@ -16,7 +16,7 @@ agendadas e nomes de canais existentes podem exigir reiniciar o aplicativo.
 
 ## Tradução
 
-- Todos os 241 textos extraídos para os catálogos do upstream: preparação,
+- Os textos extraídos para os catálogos do upstream: preparação,
   termos resumidos, navegação, monitoramento, sensibilidade, alertas,
   notificações e recursos experimentais de câmera veicular/caminhada.
 - Nome do aplicativo, atalho rápido, notificação do serviço e erros da câmera

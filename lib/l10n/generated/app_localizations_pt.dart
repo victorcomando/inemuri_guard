@@ -460,11 +460,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String nudgeReason(String app) {
-    return 'Chegou uma notificação de $app';
-  }
-
-  @override
   String durationSeconds(int seconds) {
     return '${seconds}s';
   }

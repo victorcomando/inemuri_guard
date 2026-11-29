@@ -193,14 +193,6 @@
       }
     }
   },
-  "nudgeReason": "A notification arrived from {app}",
-  "@nudgeReason": {
-    "placeholders": {
-      "app": {
-        "type": "String"
-      }
-    }
-  },
   "durationSeconds": "{seconds}s",
   "@durationSeconds": {
     "placeholders": {

@@ -10,7 +10,7 @@
 
 - Follows the device's preferred languages: Portuguese, English or Japanese;
   English is used if none is supported.
-- Adds Brazilian Portuguese for all 241 existing localization entries and native
+- Adds Brazilian Portuguese for the existing localization entries and native
   Android app/service/camera messages. Other Portuguese regions use these texts.
 - Adds Portuguese voice-stop commands such as “pare” and “acordei”, plus Portuguese
   recognition and road-warning speech when the device supports them.
@@ -48,7 +48,7 @@ The goal is a drowsiness guard that is *usable the day you install it and keeps 
 | Hands-free stop | Eyes open for 3 s / say "I'm awake" or "stop" / volume, steering-wheel or earphone button / Stop on the notification |
 | Car | Set "Where you use it" to Car: rest-stop guidance, look-away nudge, Maps in front. Opens when your car's Bluetooth connects |
 | Quiet | Vibration → quiet sound → loud sound. With earphones in, the sound goes there |
-| Also | Nap timer, Pomodoro, hydration reminder, detection log, wake on Slack/Teams/email/calls |
+| Also | Nap timer, Pomodoro, hydration reminder, detection log |
 
 Not a medical device and not a substitute for the driver's duty of care. See the [Terms](https://inemuri.toriumis.com/en/terms/).
 
