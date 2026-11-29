@@ -145,17 +145,20 @@ class EyeService : Service() {
                     //    「背面から開始」できないので、背面に入ってから
                     //    startForegroundService すると SecurityException で落ちる
                     //    （実機のログで確認済み）。開始と取得を分けているのはこのため。
+                    WatchNotification.update(this, NOTIFICATION_ID, getString(R.string.monitor_running))
                     if (!isRunning && !opening) openCamera()
                 }
                 ACTION_RELEASE -> {
                     closeCamera()
-                    startForegroundWithType(getString(R.string.monitor_foreground))
+                    WatchNotification.update(this, NOTIFICATION_ID, getString(R.string.monitor_foreground))
                 }
                 ACTION_START -> {
                     // 前面にいるうちに前景化だけしておく。カメラはまだ Flutter 側が
                     // プレビューに使っているので触らない。
                     val text = intent?.getStringExtra(EXTRA_TEXT) ?: getString(R.string.monitor_running)
-                    startForegroundWithType(text)
+                    WatchNotification.start(
+                        this, NOTIFICATION_ID, text, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
+                    )
                 }
                 else -> {
                     stopSelf()
@@ -170,12 +173,6 @@ class EyeService : Service() {
             failed(getString(R.string.camera_background_failed))
         }
         return START_NOT_STICKY
-    }
-
-    private fun startForegroundWithType(text: String) {
-        WatchNotification.start(
-            this, NOTIFICATION_ID, text, ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA
-        )
     }
 
     private fun openCamera() {
