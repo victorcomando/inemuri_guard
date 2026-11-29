@@ -260,7 +260,7 @@ class ReadoutTiles extends StatelessWidget {
     return Row(
       children: [
         _Tile(
-          label: 'EYES',
+          label: context.l10n.readoutEyes,
           // 顔が無いときの 100% は「開いている」ではなく「分からない」。
           value: watching && !detector.noFaceSeen && detector.eyesAvailable
               ? '${(detector.eyeOpenness * 100).toStringAsFixed(0)}%'
@@ -269,14 +269,14 @@ class ReadoutTiles extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         _Tile(
-          label: 'CLOSED',
+          label: context.l10n.readoutClosed,
           value:
               '${(detector.closedFor.inMilliseconds / 1000).toStringAsFixed(1)}s',
           hot: hot,
         ),
         const SizedBox(width: 8),
         _Tile(
-          label: 'FACE',
+          label: context.l10n.readoutFace,
           value: !watching
               ? '—'
               : (detector.noFaceSeen
@@ -286,7 +286,11 @@ class ReadoutTiles extends StatelessWidget {
           hotColor: c.accentNap,
         ),
         const SizedBox(width: 8),
-        _Tile(label: 'ALERTS', value: '$alertsToday', hot: false),
+        _Tile(
+          label: context.l10n.readoutAlerts,
+          value: '$alertsToday',
+          hot: false,
+        ),
       ],
     );
   }

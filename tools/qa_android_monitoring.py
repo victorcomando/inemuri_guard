@@ -106,10 +106,10 @@ def main():
 
         reset("RECORD_AUDIO")
         tap("Settings")
-        tap("開発中の機能（β）", scroll=True)
-        tap("マイク検知を開始", scroll=True)
+        tap("Experimental features (beta)", scroll=True)
+        tap("Start microphone detection", scroll=True)
         poll(lambda: service_running("BreathingService"), "microphone foreground service")
-        tap("停止", scroll=True)
+        tap("Stop", scroll=True)
         poll(lambda: not service_running("BreathingService"), "microphone foreground service to stop")
         assert_no_crash()
         print("Microphone-only permission: start and stop passed")

@@ -49,7 +49,10 @@ Future<void> main() async {
   // 起動3秒後にアラーム通知を1回だけ出す。リリースビルドには入らない。
   if (kDebugMode && const bool.fromEnvironment('FIRE_NOTIFICATION_TEST')) {
     Future.delayed(const Duration(seconds: 3), () {
-      notifications.fireAlarm('起きてください', '通知経路の確認（dart-define）');
+      notifications.fireAlarm(
+        AppLanguage.current.wakeTime,
+        AppLanguage.current.debugNotificationTest,
+      );
     });
   }
 
@@ -131,9 +134,9 @@ class InemuriGuardApp extends StatelessWidget {
                 return;
               }
               final text = switch (source) {
-                AlertSource.eyes => '目の開閉',
-                AlertSource.posture => '姿勢の傾き',
-                _ => '寝息のような音',
+                AlertSource.eyes => DetectionReason.eyes.name,
+                AlertSource.posture => DetectionReason.posture.name,
+                _ => DetectionReason.breathing.name,
               };
               unawaited(stats.bumpAlarm(text));
               unawaited(sleepLog.add(SleepEventType.detected, note: text));

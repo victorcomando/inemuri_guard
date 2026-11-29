@@ -72,13 +72,16 @@ class _DetectionSettingsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('検知の設定', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.settingsDetection,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 6),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
-              title: const Text('開いた瞬間から見張る'),
-              subtitle: const Text('アプリを開くだけでカメラが始まります。'),
+              title: Text(context.l10n.settingsStartOnOpen),
+              subtitle: Text(context.l10n.settingsStartOnOpenHint),
               value: stats.autoStartDetection,
               onChanged: (v) => stats.setAutoStartDetection(v),
             ),
@@ -105,18 +108,15 @@ class _DetectionSettingsCard extends StatelessWidget {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
-              title: const Text('暗いところでは画面で照らす'),
-              subtitle: const Text(
-                '暗くて顔が見つからないとき、画面を白く明るくして顔を照らします。'
-                '顔が見つかると元に戻ります。',
-              ),
+              title: Text(context.l10n.settingsIlluminate),
+              subtitle: Text(context.l10n.settingsIlluminateHint),
               value: stats.illuminateInDark,
               onChanged: (v) => stats.setIlluminateInDark(v),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('アラーム中に画面を点滅させる'),
-              subtitle: const Text('通常は音と振動で知らせます。点滅が苦手な方はオフのまま使えます。'),
+              title: Text(context.l10n.settingsFlashAlarm),
+              subtitle: Text(context.l10n.settingsFlashAlarmHint),
               value: stats.flashAlarm,
               onChanged: (v) async {
                 await stats.setFlashAlarm(v);
@@ -141,14 +141,9 @@ class _CarStartCard extends StatelessWidget {
     final devices = await car.bondedDevices();
     if (!context.mounted) return;
     if (devices.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'ペアリング済みの Bluetooth 機器が見つかりません。'
-            '先に端末の設定で車とペアリングし、Bluetooth の許可を与えてください。',
-          ),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.carNoPairedDevices)));
       return;
     }
     final picked = await showModalBottomSheet<({String name, String address})?>(
@@ -157,11 +152,11 @@ class _CarStartCard extends StatelessWidget {
         child: ListView(
           shrinkWrap: true,
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(20, 16, 20, 6),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
               child: Text(
-                '車のオーディオはどれ？',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                c.l10n.carChooseAudio,
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
             for (final d in devices)
@@ -189,29 +184,30 @@ class _CarStartCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('車に乗ったら始める', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.carAutoStart,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              'アプリを開く手間を無くします。乗ったことを検知すると、画面がロック中なら'
-              'そのまま開いて見張りが始まり、解除中なら通知が出て 1 タップで始まります。'
-              '降りたら止まります。',
+              context.l10n.carAutoStartHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Icon(Icons.bluetooth_audio, color: c.accentGood),
-              title: const Text('車の Bluetooth につながったら'),
+              title: Text(context.l10n.carStartBluetooth),
               subtitle: Text(
                 car.btName == null
-                    ? '車のオーディオを選んでください（位置情報は使いません）'
-                    : '${car.btName} につながったら始めます',
+                    ? context.l10n.carSelectBluetooth
+                    : context.l10n.carStartOnConnect(car.btName!),
               ),
               trailing: car.btName == null
                   ? const Icon(Icons.chevron_right)
                   : IconButton(
                       icon: const Icon(Icons.close),
-                      tooltip: '解除',
+                      tooltip: context.l10n.disconnect,
                       onPressed: () => car.setCar(null, null),
                     ),
               onTap: () => _pickCar(context),
@@ -219,26 +215,21 @@ class _CarStartCard extends StatelessWidget {
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               dense: true,
-              title: const Text('運転を体で検知して始める（試験的）'),
-              subtitle: const Text(
-                '端末の身体活動認識で「乗り物に乗った」を受けます。バス・電車と区別できないので、'
-                '通勤電車でも通知が出ます。位置情報は使いません。',
-              ),
+              title: Text(context.l10n.carDetectDriving),
+              subtitle: Text(context.l10n.carDetectDrivingHint),
               value: car.startOnDrive,
               onChanged: (v) async {
                 final ok = await car.setStartOnDrive(v);
                 if (v && !ok && context.mounted) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('身体活動認識の許可が必要です。')),
+                    SnackBar(content: Text(context.l10n.carActivityPermission)),
                   );
                 }
               },
             ),
             const SizedBox(height: 6),
             Text(
-              'ほかの入口：クイック設定に「居眠りガード」タイルを追加すると、どの画面からでも 1 回で始まります。'
-              'ホルダーに NFC タグ（URI: inemuri://start）を貼れば、置くだけで開きます。'
-              '自動化アプリからは com.stop.sleeping.START で起動できます。',
+              context.l10n.carOtherShortcuts,
               style: Theme.of(
                 context,
               ).textTheme.bodyMedium?.copyWith(fontSize: 12),
@@ -267,22 +258,22 @@ class _BetaCard extends StatelessWidget {
         tilePadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 4),
         childrenPadding: const EdgeInsets.fromLTRB(22, 0, 22, 18),
         title: Text(
-          '開発中の機能（β）',
+          context.l10n.experimentalFeatures,
           style: Theme.of(context).textTheme.titleMedium,
         ),
         subtitle: Text(
-          '試している機能。動かない端末・場面があります。',
+          context.l10n.experimentalFeaturesHint,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontSize: 12),
         ),
         children: [
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             dense: true,
-            title: const Text('裏向きに置いて背面カメラで見張る'),
+            title: Text(context.l10n.settingsRearCamera),
             subtitle: Text(
-              '画面を外へ向けて置き、背面カメラで自分を見ます。'
-              '${Torch.isSupported ? 'アラーム中は背面のライトも点滅します。' : ''}'
-              '机では切ったままで。',
+              context.l10n.settingsRearCameraHint(
+                Torch.isSupported ? context.l10n.settingsRearFlashHint : '',
+              ),
             ),
             value: stats.useBackCamera,
             onChanged: (v) async {
@@ -320,13 +311,12 @@ class _WatchBridgeCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'スマートウォッチにも知らせる',
+              context.l10n.watchBridgeTitle,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 2),
             Text(
-              '対応する時計へ警告通知を転送し、時計側の設定に応じて振動で知らせます。'
-              'Wear OSでは専用の時計アプリは不要です。',
+              context.l10n.watchBridgeHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 6),
@@ -337,12 +327,12 @@ class _WatchBridgeCard extends StatelessWidget {
                 notifications.bridgeToWatch = v;
                 stats.setWatchBridge(v);
               },
-              title: const Text('時計へ転送する'),
-              subtitle: const Text('オフにしてもスマホ側の振動・音は変わりません'),
+              title: Text(context.l10n.watchBridgeToggle),
+              subtitle: Text(context.l10n.watchBridgeToggleHint),
             ),
             OutlinedButton.icon(
               icon: const Icon(Icons.watch_outlined),
-              label: const Text('時計への通知を試す'),
+              label: Text(context.l10n.watchBridgeTest),
               onPressed: !stats.watchBridge
                   ? null
                   : () async {
@@ -355,25 +345,16 @@ class _WatchBridgeCard extends StatelessWidget {
                         SnackBar(
                           content: Text(
                             sent
-                                ? 'テスト通知を出しました。時計が振動したか確認してください。スマホも振動する場合があります。'
-                                : '通知を出せませんでした。スマホの通知許可を確認してください。',
+                                ? context.l10n.watchBridgeTestSent
+                                : context.l10n.watchBridgeTestFailed,
                           ),
                         ),
                       );
                     },
             ),
-            const Text(
-              '届かない場合は、時計の管理アプリで「居眠りガード」の通知を許可し、'
-              '時計の消音・おやすみモードと接続状態を確認してください。'
-              'スマホ使用中も時計へ通知する設定が必要な機種があります。',
-            ),
+            Text(context.l10n.watchBridgeTroubleshooting),
             const SizedBox(height: 6),
-            const Text(
-              '時計の接続・到達をこの画面で確認する機能はありません。'
-              'Wear OS以外はメーカーの通知転送対応によります。'
-              '時計に「止める」が表示される場合は警告を停止できます。'
-              '通知を払い消すだけではアラームは止まりません。',
-            ),
+            Text(context.l10n.watchBridgeLimitations),
           ],
         ),
       ),
@@ -396,13 +377,15 @@ class _SkinCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('テーマ', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.themeTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
               stats.isPremium
-                  ? 'どのテーマも端末のライト／ダーク設定に合わせて切り替わります。'
-                  : '有料のテーマはプレミアムに含まれます。'
-                        'どのテーマも端末のライト／ダーク設定に合わせて切り替わります。',
+                  ? context.l10n.themeFollowsSystem
+                  : context.l10n.themePremiumHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 14),
@@ -488,13 +471,13 @@ class _SkinRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                skin.label,
+                skin.label(context.l10n),
                 style: Theme.of(
                   context,
                 ).textTheme.bodyLarge?.copyWith(fontSize: 14),
               ),
               Text(
-                skin.description,
+                skin.description(context.l10n),
                 style: Theme.of(
                   context,
                 ).textTheme.bodyMedium?.copyWith(fontSize: 11.5, height: 1.35),
@@ -527,7 +510,7 @@ class _SkinRow extends StatelessWidget {
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           onPressed: onSelect,
-                          child: const Text('使う'),
+                          child: Text(context.l10n.themeApply),
                         ))
                 : (onBuy != null && price != null)
                 ? FilledButton(
@@ -553,7 +536,7 @@ class _SkinRow extends StatelessWidget {
                     ),
                   )
                 : Text(
-                    '準備中',
+                    context.l10n.comingSoon,
                     style: Theme.of(
                       context,
                     ).textTheme.bodyMedium?.copyWith(fontSize: 11.5),
@@ -598,19 +581,21 @@ class _PremiumCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('プレミアム', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.premiumTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
               stats.isPremium
-                  ? '購入済みです。ありがとうございます。'
-                  : '買い切り一回で、ずっと。起こす機能はこれからも全部無料です。',
+                  ? context.l10n.premiumPurchased
+                  : context.l10n.premiumHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 10),
-            for (final line in const [
-              '記録画面の広告が出なくなる',
-              'テーマが全部使える',
-              '「呼ばれたら起こす」を差出人・件名で絞り込める',
+            for (final line in [
+              context.l10n.premiumNoAds,
+              context.l10n.premiumAllThemes,
             ])
               Padding(
                 padding: const EdgeInsets.only(bottom: 4),
@@ -640,7 +625,7 @@ class _PremiumCard extends StatelessWidget {
                   ? const SizedBox.shrink()
                   : Text(
                       // 旧「広告除去」「テーマ」を買った人。追加の支払いは無い。
-                      '以前に広告除去やテーマを買った方は、そのままプレミアムです。',
+                      context.l10n.premiumLegacy,
                       style: Theme.of(
                         context,
                       ).textTheme.bodyMedium?.copyWith(fontSize: 12),
@@ -660,7 +645,7 @@ class _PremiumCard extends StatelessWidget {
                     ),
                   ),
                   onPressed: () => purchases.buy(PurchaseService.premiumId),
-                  child: Text('プレミアムにする　$price'),
+                  child: Text(context.l10n.premiumBuy(price)),
                 ),
               )
             else
@@ -668,8 +653,8 @@ class _PremiumCard extends StatelessWidget {
                 // ストアに繋がっているのに値段が無い＝Play Console 側で
                 // premium がまだ有効になっていない。接続失敗と混ぜない。
                 purchases.storeReady
-                    ? 'この商品は準備中です。'
-                    : 'ストアに接続できませんでした。時間をおいて開き直してください。',
+                    ? context.l10n.premiumUnavailable
+                    : context.l10n.premiumStoreUnavailable,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             const SizedBox(height: 6),
@@ -677,12 +662,12 @@ class _PremiumCard extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: TextButton(
                 onPressed: purchases.restore,
-                child: const Text('購入を復元'),
+                child: Text(context.l10n.premiumRestore),
               ),
             ),
             if (purchases.lastError != null)
               Text(
-                '購入に失敗しました：${purchases.lastError}',
+                context.l10n.premiumPurchaseFailed(purchases.lastError!),
                 style: Theme.of(
                   context,
                 ).textTheme.bodyMedium?.copyWith(color: c.accentAlert),
@@ -707,39 +692,42 @@ class _SupportCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('応援する', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.supportTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '広めてもらえると、開発を続ける力になります。',
+              context.l10n.supportHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
             _ActionTile(
               icon: Icons.star_outline,
               color: c.accentNap,
-              label: 'レビューを書く',
-              subtitle: 'Playストアで評価する',
+              label: context.l10n.supportReview,
+              subtitle: context.l10n.supportReviewHint,
               onTap: SupportService.openStoreListing,
             ),
             _ActionTile(
               icon: Icons.share_outlined,
               color: c.accentGood,
-              label: 'アプリを共有',
-              subtitle: 'LINEなどで友だちに送る',
+              label: context.l10n.supportShare,
+              subtitle: context.l10n.supportShareHint,
               onTap: SupportService.shareApp,
             ),
             _ActionTile(
               icon: Icons.alternate_email,
               color: c.text,
-              label: '𝕏 でポストする',
-              subtitle: '感想をつぶやく',
+              label: context.l10n.supportPost,
+              subtitle: context.l10n.supportPostHint,
               onTap: SupportService.shareOnX,
             ),
             _ActionTile(
               icon: Icons.coffee_outlined,
               color: c.accentAlert,
-              label: '開発者にコーヒーをおごる ☕',
-              subtitle: 'Buy Me a Coffee を開く',
+              label: context.l10n.supportCoffee,
+              subtitle: context.l10n.supportCoffeeHint,
               onTap: SupportService.openBuyMeACoffee,
             ),
           ],
@@ -794,22 +782,24 @@ class _AboutCard extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('開発者モード'),
+        title: Text(context.l10n.developerMode),
         content: TextField(
           controller: ctrl,
           autofocus: true,
           obscureText: true,
-          decoration: const InputDecoration(labelText: '合言葉'),
+          decoration: InputDecoration(
+            labelText: context.l10n.developerPassphrase,
+          ),
           onSubmitted: (_) => Navigator.pop(c, true),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('キャンセル'),
+            child: Text(context.l10n.cancelAction),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('有効にする'),
+            child: Text(context.l10n.enableAction),
           ),
         ],
       ),
@@ -818,9 +808,9 @@ class _AboutCard extends StatelessWidget {
     ctrl.dispose();
     if (ok != true || !context.mounted) return;
     if (_kDevPassphrase.isEmpty || input != _kDevPassphrase) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('合言葉が違います')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.developerPassphraseWrong)),
+      );
       return;
     }
     // ⚠️ 動作確認・スクショ撮影中に広告が挟まらないようにするためだけの
@@ -829,7 +819,7 @@ class _AboutCard extends StatelessWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('開発者モードON：広告を消しました')));
+    ).showSnackBar(SnackBar(content: Text(context.l10n.developerEnabled)));
   }
 
   @override
@@ -847,40 +837,25 @@ class _AboutCard extends StatelessWidget {
             GestureDetector(
               onLongPress: () => _askDevPassword(context),
               child: Text(
-                'このアプリについて',
+                context.l10n.aboutTitle,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
             const SizedBox(height: 8),
             Text(
-              'カメラでまぶたと頭の傾きを見て、眠気の兆候が続いたら音・振動・画面・ライトで起こす道具です。'
-              'まぶたと頭の解析は端末の中だけで行い、映像を送信しません。マイクの音も録音しません。'
-              '録画するのは、自分で開いたドラレコ（背面カメラ・端末内に保存）だけです。\n\n'
-              '車モードの「制限速度を知らせる」は、いる場所のおおよその区画（約 2km 四方）を'
-              'OpenStreetMap の地図サーバーへ送って制限速度を引きます（設定で切れます）。\n\n'
-              '「声で止める」は端末の音声認識機能を使うため、鳴っている間の音声が端末外の認識サービスで'
-              '処理されることがあります（設定で切れます）。\n\n'
-              '補助の道具であり、睡眠の代わり・医療機器・安全装置ではありません。'
-              '暗さ・眼鏡・サングラス・マスク・顔の向きなどで、見逃しや誤作動があります。'
-              '強い眠気が続く場合は医療機関にご相談ください。',
+              context.l10n.aboutBody,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 12),
             // 車載機器と同じ水準の免責。用途としては残すが、責任の所在は
             // 運転者にあることを、ここと背面カメラの説明の両方で言う。
             Text(
-              '運転・車内でのご利用について',
+              context.l10n.aboutDrivingTitle,
               style: Theme.of(context).textTheme.titleSmall,
             ),
             const SizedBox(height: 4),
             Text(
-              '本アプリは運転者の注意義務や安全確認を代替するものではなく、'
-              '運転支援装置・安全装置でもありません。眠気の兆候を見逃すこと、'
-              '眠っていないのに作動することがあります。本アプリの動作・不作動・表示に'
-              '依拠して生じた事故・損害について、当運営者は一切の責任を負いません。'
-              '運転中は端末を操作しないでください。端末は視界や操作の妨げにならない位置に'
-              '確実に固定し、道路交通法など各地域の法令に従ってご利用ください。'
-              '眠気を感じたら、アプリの反応にかかわらず安全な場所に停車して休んでください。',
+              context.l10n.aboutDrivingBody,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 8),
@@ -889,17 +864,17 @@ class _AboutCard extends StatelessWidget {
               children: [
                 TextButton(
                   onPressed: () => launchUrl(
-                    Uri.parse(TermsGate.url),
+                    Uri.parse(TermsGate.termsUrlFor(context.l10n.localeName)),
                     mode: LaunchMode.externalApplication,
                   ),
-                  child: const Text('利用規約'),
+                  child: Text(context.l10n.termsLink),
                 ),
                 TextButton(
                   onPressed: () => launchUrl(
-                    Uri.parse(TermsGate.privacyUrl),
+                    Uri.parse(TermsGate.privacyUrlFor(context.l10n.localeName)),
                     mode: LaunchMode.externalApplication,
                   ),
-                  child: const Text('プライバシーポリシー'),
+                  child: Text(context.l10n.privacyLink),
                 ),
               ],
             ),

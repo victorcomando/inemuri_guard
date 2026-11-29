@@ -1046,7 +1046,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyLink.
   ///
   /// In en, this message translates to:
-  /// **'Privacy policy (Japanese)'**
+  /// **'Privacy policy'**
   String get privacyLink;
 
   /// No description provided for @agreeStart.
@@ -1540,6 +1540,1518 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off by default. Looks across the full image for pedestrians, bicycles and motorcycles near the center ahead, without a network connection. May miss distant vehicles more often than the normal zoomed view. Not a collision prediction; misses and false alerts are possible. Change this before recording starts.'**
   String get roadUserHelp;
+
+  /// No description provided for @termsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get termsLink;
+
+  /// No description provided for @aboutDrivingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The driver remains responsible for paying attention and driving safely. The app cannot serve as a driver-assistance or safety system. It may miss signs of drowsiness or sound an alert while you are awake. The operator assumes no responsibility for accidents or damages resulting from relying on the app’s operation, failure to operate or display. Avoid using the phone while driving. Secure it where it does not obstruct your view or the controls, and follow local traffic laws. If you feel sleepy, pull over safely and rest, regardless of what the app shows.'**
+  String get aboutDrivingBody;
+
+  /// No description provided for @aboutDrivingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the app in a vehicle'**
+  String get aboutDrivingTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera checks eyelid closure and head tilt on the device. When signs of drowsiness persist, the app alerts you with sound, vibration, the screen or the flashlight. It does not send camera footage or record microphone audio. Video is saved locally only when you start the rear-camera dashcam yourself.\n\nIf enabled in car mode, speed-limit alerts send an approximate area (about 2 km on each side) to an OpenStreetMap server to look up the limit.\n\nVoice commands use the phone’s speech recognition, which may process audio outside the device while the alarm rings. You can turn this off in Settings.\n\nThe app is an aid and cannot replace sleep, medical care or a safety system. Low light, glasses, sunglasses, masks and head angle can cause missed detections and false alarms. Talk to a healthcare professional if severe drowsiness persists.'**
+  String get aboutBody;
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this app'**
+  String get aboutTitle;
+
+  /// No description provided for @developerEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode enabled. Ads are hidden.'**
+  String get developerEnabled;
+
+  /// No description provided for @developerPassphraseWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect passphrase'**
+  String get developerPassphraseWrong;
+
+  /// No description provided for @enableAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get enableAction;
+
+  /// No description provided for @cancelAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelAction;
+
+  /// No description provided for @developerPassphrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Passphrase'**
+  String get developerPassphrase;
+
+  /// No description provided for @developerMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer mode'**
+  String get developerMode;
+
+  /// No description provided for @supportCoffeeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Buy Me a Coffee'**
+  String get supportCoffeeHint;
+
+  /// No description provided for @supportCoffee.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy the developer a coffee ☕'**
+  String get supportCoffee;
+
+  /// No description provided for @supportPostHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your thoughts'**
+  String get supportPostHint;
+
+  /// No description provided for @supportPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post on 𝕏'**
+  String get supportPost;
+
+  /// No description provided for @supportShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Send it to friends through your messaging apps'**
+  String get supportShareHint;
+
+  /// No description provided for @supportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the app'**
+  String get supportShare;
+
+  /// No description provided for @supportReviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app on Google Play'**
+  String get supportReviewHint;
+
+  /// No description provided for @supportReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get supportReview;
+
+  /// No description provided for @supportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing the app helps keep development going.'**
+  String get supportHint;
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the app'**
+  String get supportTitle;
+
+  /// No description provided for @premiumPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase failed: {error}'**
+  String premiumPurchaseFailed(String error);
+
+  /// No description provided for @premiumRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get premiumRestore;
+
+  /// No description provided for @premiumStoreUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the store. Try again in a moment.'**
+  String get premiumStoreUnavailable;
+
+  /// No description provided for @premiumUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This product is not yet available.'**
+  String get premiumUnavailable;
+
+  /// No description provided for @premiumBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Premium · {price}'**
+  String premiumBuy(String price);
+
+  /// No description provided for @premiumLegacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous purchases of ad removal or themes already include Premium.'**
+  String get premiumLegacy;
+
+  /// No description provided for @premiumAllThemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock every theme'**
+  String get premiumAllThemes;
+
+  /// No description provided for @premiumNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove ads from the history screen'**
+  String get premiumNoAds;
+
+  /// No description provided for @premiumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once for permanent access. Wake-up features remain free.'**
+  String get premiumHint;
+
+  /// No description provided for @premiumPurchased.
+  ///
+  /// In en, this message translates to:
+  /// **'You already own Premium. Thank you!'**
+  String get premiumPurchased;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premiumTitle;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
+
+  /// No description provided for @themeApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get themeApply;
+
+  /// No description provided for @themePremiumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid themes are included in Premium. All themes follow your device’s light or dark setting.'**
+  String get themePremiumHint;
+
+  /// No description provided for @themeFollowsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'All themes follow your device’s light or dark setting.'**
+  String get themeFollowsSystem;
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeTitle;
+
+  /// No description provided for @watchBridgeLimitations.
+  ///
+  /// In en, this message translates to:
+  /// **'This screen cannot verify connection or delivery. Outside Wear OS, forwarding depends on the watch manufacturer. If the watch shows a Stop action, you can use it to stop the alarm. Swiping away the notification leaves the alarm running.'**
+  String get watchBridgeLimitations;
+
+  /// No description provided for @watchBridgeTroubleshooting.
+  ///
+  /// In en, this message translates to:
+  /// **'If it does not arrive, allow this app’s notifications in your watch’s companion app. Check the connection and whether Silent or Do Not Disturb mode is on. Some watches need an option to forward notifications while the phone is in use.'**
+  String get watchBridgeTroubleshooting;
+
+  /// No description provided for @watchBridgeTestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send the notification. Check notification permission on your phone.'**
+  String get watchBridgeTestFailed;
+
+  /// No description provided for @watchBridgeTestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Test notification sent. Check if your watch vibrated. Your phone may vibrate too.'**
+  String get watchBridgeTestSent;
+
+  /// No description provided for @watchBridgeTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test watch notification'**
+  String get watchBridgeTest;
+
+  /// No description provided for @watchBridgeToggleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning this off leaves phone vibration and sound unchanged.'**
+  String get watchBridgeToggleHint;
+
+  /// No description provided for @watchBridgeToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward alerts to the watch'**
+  String get watchBridgeToggle;
+
+  /// No description provided for @watchBridgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are forwarded to compatible watches, which can vibrate according to their settings. Wear OS does not require a separate watch app.'**
+  String get watchBridgeHint;
+
+  /// No description provided for @watchBridgeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send alerts to your smartwatch'**
+  String get watchBridgeTitle;
+
+  /// No description provided for @settingsRearCameraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Position the screen facing away from you so the rear camera can see your face.{flashHint} Leave this off when using the app at your desk.'**
+  String settingsRearCameraHint(String flashHint);
+
+  /// No description provided for @settingsRearCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the rear camera for monitoring'**
+  String get settingsRearCamera;
+
+  /// No description provided for @experimentalFeaturesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These features may not work on every device or in every situation.'**
+  String get experimentalFeaturesHint;
+
+  /// No description provided for @experimentalFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Experimental features (beta)'**
+  String get experimentalFeatures;
+
+  /// No description provided for @carOtherShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Other shortcuts: add the app tile to Quick Settings to start with one tap. Attach an NFC tag (URI: inemuri://start) to your mount to open the app. Automation apps can use com.stop.sleeping.START.'**
+  String get carOtherShortcuts;
+
+  /// No description provided for @carActivityPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity recognition permission is required.'**
+  String get carActivityPermission;
+
+  /// No description provided for @carDetectDrivingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity recognition detects when you enter a vehicle. It cannot distinguish a car from a bus or train, so you may also get a notification on public transport. Location access is not used.'**
+  String get carDetectDrivingHint;
+
+  /// No description provided for @carDetectDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Start when driving is detected (experimental)'**
+  String get carDetectDriving;
+
+  /// No description provided for @disconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get disconnect;
+
+  /// No description provided for @carStartOnConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Start when {device} connects'**
+  String carStartOnConnect(String device);
+
+  /// No description provided for @carSelectBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Select your car stereo. Location access is not used.'**
+  String get carSelectBluetooth;
+
+  /// No description provided for @carStartBluetooth.
+  ///
+  /// In en, this message translates to:
+  /// **'Start when car Bluetooth connects'**
+  String get carStartBluetooth;
+
+  /// No description provided for @carAutoStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When the app detects that you are in the car, it opens and starts monitoring if the phone is locked. If the phone is unlocked, tap the notification to start. Monitoring stops when you get out.'**
+  String get carAutoStartHint;
+
+  /// No description provided for @carAutoStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start monitoring when you get in the car'**
+  String get carAutoStart;
+
+  /// No description provided for @carChooseAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Which device is your car stereo?'**
+  String get carChooseAudio;
+
+  /// No description provided for @carNoPairedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No paired Bluetooth devices found. Pair your phone with the car in device settings and grant Bluetooth access.'**
+  String get carNoPairedDevices;
+
+  /// No description provided for @settingsFlashAlarmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and vibration still work with this option off. Leave it off if flashing lights bother you.'**
+  String get settingsFlashAlarmHint;
+
+  /// No description provided for @settingsFlashAlarm.
+  ///
+  /// In en, this message translates to:
+  /// **'Flash the screen during an alarm'**
+  String get settingsFlashAlarm;
+
+  /// No description provided for @settingsIlluminateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the app cannot find your face in the dark, the screen brightens to light it. The brightness returns to normal when your face is detected.'**
+  String get settingsIlluminateHint;
+
+  /// No description provided for @settingsIlluminate.
+  ///
+  /// In en, this message translates to:
+  /// **'Light up the screen in the dark'**
+  String get settingsIlluminate;
+
+  /// No description provided for @settingsStartOnOpenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the app starts the camera.'**
+  String get settingsStartOnOpenHint;
+
+  /// No description provided for @settingsStartOnOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Start monitoring when the app opens'**
+  String get settingsStartOnOpen;
+
+  /// No description provided for @settingsDetection.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection settings'**
+  String get settingsDetection;
+
+  /// No description provided for @breathingPermissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start the microphone. Allow microphone access in Settings.'**
+  String get breathingPermissionHint;
+
+  /// No description provided for @breathingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start microphone detection'**
+  String get breathingStart;
+
+  /// No description provided for @secondUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'s'**
+  String get secondUnit;
+
+  /// No description provided for @breathingThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'How long before the alarm sounds?'**
+  String get breathingThreshold;
+
+  /// No description provided for @breathingRegularFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Time with regular breathing'**
+  String get breathingRegularFor;
+
+  /// No description provided for @breathingVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound level'**
+  String get breathingVolume;
+
+  /// No description provided for @breathingSensorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Detects sustained, quiet, regular breathing sounds. You can use it with the camera.'**
+  String get breathingSensorHint;
+
+  /// No description provided for @breathingSensorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing sensor (microphone)'**
+  String get breathingSensorTitle;
+
+  /// No description provided for @hourOfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{hour}:00'**
+  String hourOfDay(int hour);
+
+  /// No description provided for @hydrationTimingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Battery-saving features may delay or suppress reminders. If reminders don’t arrive, check this app’s battery optimization settings.'**
+  String get hydrationTimingHint;
+
+  /// No description provided for @hydrationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder hours'**
+  String get hydrationHours;
+
+  /// No description provided for @shortMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String shortMinutes(int minutes);
+
+  /// No description provided for @intervalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interval'**
+  String get intervalLabel;
+
+  /// No description provided for @hydrationToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me to drink water'**
+  String get hydrationToggle;
+
+  /// No description provided for @hydrationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild dehydration can worsen drowsiness and fatigue. Reminders suggest taking a sip at set intervals, even while the app is closed.'**
+  String get hydrationHint;
+
+  /// No description provided for @hydrationNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next reminder around {time}{day}'**
+  String hydrationNext(String time, String day);
+
+  /// No description provided for @hydrationInvalidHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the start time earlier than the end time.'**
+  String get hydrationInvalidHours;
+
+  /// No description provided for @pomodoroNotificationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If a session ends while you use another app, you’ll get a notification. Battery-saving features can delay it by a few minutes.'**
+  String get pomodoroNotificationHint;
+
+  /// No description provided for @longer.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer'**
+  String get longer;
+
+  /// No description provided for @shorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Shorter'**
+  String get shorter;
+
+  /// No description provided for @minuteUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'min'**
+  String get minuteUnit;
+
+  /// No description provided for @pomodoroBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get pomodoroBreak;
+
+  /// No description provided for @pomodoroWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get pomodoroWork;
+
+  /// No description provided for @resetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetAction;
+
+  /// No description provided for @pauseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseAction;
+
+  /// No description provided for @resumeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeAction;
+
+  /// No description provided for @startAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startAction;
+
+  /// No description provided for @pomodoroRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Round {round}'**
+  String pomodoroRound(int round);
+
+  /// No description provided for @pomodoroHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternating work and breaks can help you stay focused and notice when you get sleepy. The app alerts you at the end of a session. Start the next session manually.'**
+  String get pomodoroHint;
+
+  /// No description provided for @pomodoroBreakDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Break is complete. Tap Start to work again.'**
+  String get pomodoroBreakDone;
+
+  /// No description provided for @pomodoroWorkDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Work is complete. Tap Start for your break.'**
+  String get pomodoroWorkDone;
+
+  /// No description provided for @pomodoroOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get pomodoroOnBreak;
+
+  /// No description provided for @pomodoroPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get pomodoroPaused;
+
+  /// No description provided for @pomodoroWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get pomodoroWorking;
+
+  /// No description provided for @pomodoroIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Start to begin working'**
+  String get pomodoroIdle;
+
+  /// No description provided for @pomodoroBreakEndedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Break time is over. Start the next work session.'**
+  String get pomodoroBreakEndedMessage;
+
+  /// No description provided for @pomodoroWorkEndedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Work time is over. Take a break.'**
+  String get pomodoroWorkEndedMessage;
+
+  /// No description provided for @adPrivacyOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'You can use monitoring without opening these settings.'**
+  String get adPrivacyOptional;
+
+  /// No description provided for @adPrivacyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load ad settings. Tap to try again. Monitoring is available.'**
+  String get adPrivacyLoadError;
+
+  /// No description provided for @adPrivacyBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop monitoring and timers to change these settings.'**
+  String get adPrivacyBusy;
+
+  /// No description provided for @adPrivacySettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy settings'**
+  String get adPrivacySettings;
+
+  /// No description provided for @detectionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Detection history'**
+  String get detectionHistory;
+
+  /// No description provided for @alarmTonePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview sound'**
+  String get alarmTonePreview;
+
+  /// No description provided for @alarmTone.
+  ///
+  /// In en, this message translates to:
+  /// **'Alarm sound'**
+  String get alarmTone;
+
+  /// No description provided for @improveDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is general health information and cannot replace individual diagnosis or treatment. Results vary. If daytime sleepiness persists despite improving your sleep habits, talk to a healthcare professional. A condition such as sleep apnea may need treatment.'**
+  String get improveDisclaimer;
+
+  /// No description provided for @improveCbtBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The American Academy of Sleep Medicine recommends CBT-I as first-line treatment for chronic insomnia. A meta-analysis found that participants fell asleep about 19 minutes sooner and spent about 26 fewer minutes awake during the night. Benefits persisted after treatment and have been reported to be comparable to or greater than those of sleeping pills, with longer-lasting effects.'**
+  String get improveCbtBody;
+
+  /// No description provided for @improveCbtTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CBT-I for persistent insomnia'**
+  String get improveCbtTitle;
+
+  /// No description provided for @improveShortNapBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In one study, a 10-minute nap improved sleepiness, fatigue and cognitive performance immediately, with benefits lasting up to 155 minutes. A nap can help when you feel sleepy, but cannot make up for lost nighttime sleep.'**
+  String get improveShortNapBody;
+
+  /// No description provided for @improveShortNap.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a 10-minute nap when you feel sleepy'**
+  String get improveShortNap;
+
+  /// No description provided for @improveAasmSource.
+  ///
+  /// In en, this message translates to:
+  /// **'AASM clinical practice guideline (Edinger JD et al., J Clin Sleep Med. 2021;17(2):255–262)'**
+  String get improveAasmSource;
+
+  /// No description provided for @improveBedForSleepBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Working or using your phone in bed can train your brain to associate it with being awake. If you have been unable to fall asleep for about 20 minutes, get out of bed for a while. This is stimulus control, a core CBT-I technique.'**
+  String get improveBedForSleepBody;
+
+  /// No description provided for @improveBedForSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your bed for sleep'**
+  String get improveBedForSleep;
+
+  /// No description provided for @improveMorningLightSource.
+  ///
+  /// In en, this message translates to:
+  /// **'General advice on how light affects the body clock, included in the AASM guideline’s sleep habits guidance.'**
+  String get improveMorningLightSource;
+
+  /// No description provided for @improveMorningLightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright morning light shifts your body clock earlier, which can help you fall asleep earlier at night. Spend a few minutes by a window, or go outside for a short walk to get brighter light.'**
+  String get improveMorningLightBody;
+
+  /// No description provided for @improveMorningLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Get light within an hour of waking up'**
+  String get improveMorningLight;
+
+  /// No description provided for @improveCaffeineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In a meta-analysis, caffeine shortened total sleep by 45 minutes on average and delayed sleep onset by about nine minutes. The estimated cutoff for one coffee (about 107 mg of caffeine) was 8.8 hours before bed. For an 11 p.m. bedtime, that is around 2 p.m.'**
+  String get improveCaffeineBody;
+
+  /// No description provided for @improveCaffeine.
+  ///
+  /// In en, this message translates to:
+  /// **'Avoid caffeine about nine hours before bed'**
+  String get improveCaffeine;
+
+  /// No description provided for @improveWakeScheduleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A consistent wake-up time helps stabilize your body clock more than a fixed bedtime. Sleeping in on weekends can produce a jet-lag effect and make Monday sleepiness worse.'**
+  String get improveWakeScheduleBody;
+
+  /// No description provided for @improveWakeSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake up at the same time every day'**
+  String get improveWakeSchedule;
+
+  /// No description provided for @improveInsomniaIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Research shows that sleep hygiene alone does not provide enough clinical improvement for chronic insomnia. If trouble sleeping persists, look for a healthcare professional who offers cognitive behavioral therapy for insomnia (CBT-I).'**
+  String get improveInsomniaIntro;
+
+  /// No description provided for @improveIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'These habits are supported by research. You can find the sources below.'**
+  String get improveIntro;
+
+  /// No description provided for @improveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce daytime sleepiness'**
+  String get improveTitle;
+
+  /// No description provided for @deleteEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry'**
+  String get deleteEntry;
+
+  /// No description provided for @historyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries yet.'**
+  String get historyEmpty;
+
+  /// No description provided for @historyRetention.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries are saved only on this device and removed automatically after about 90 days.'**
+  String get historyRetention;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @logDrivingWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Drowsy driving can be life-threatening. Avoid driving until you know the cause, and seek medical advice promptly.'**
+  String get logDrivingWarning;
+
+  /// No description provided for @logSymptomsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what applies to help you describe it during an appointment. The number of checked items does not indicate a condition.'**
+  String get logSymptomsHint;
+
+  /// No description provided for @logSymptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms to mention'**
+  String get logSymptoms;
+
+  /// No description provided for @logDiagnosisDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The app keeps a record of your observations. It cannot diagnose a health condition.'**
+  String get logDiagnosisDisclaimer;
+
+  /// No description provided for @logConsiderCareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytime drowsiness has continued for several days. It can be related to treatable conditions such as sleep apnea, narcolepsy, diabetes, hypothyroidism or anemia.\n\nTalk to a sleep clinic or your primary care provider. Showing this log can help you explain when and how often you get sleepy.'**
+  String get logConsiderCareHint;
+
+  /// No description provided for @logConsiderCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Consider talking to a healthcare professional'**
+  String get logConsiderCare;
+
+  /// No description provided for @logHourDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes by time of day (last 30 days)'**
+  String get logHourDistribution;
+
+  /// No description provided for @logAroundHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Around {time}'**
+  String logAroundHour(String time);
+
+  /// No description provided for @logPeakHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Most common time'**
+  String get logPeakHour;
+
+  /// No description provided for @logEpisodeCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 episode} other{{count} episodes}}'**
+  String logEpisodeCount(int count);
+
+  /// No description provided for @logReportedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes noticed by others in the past two weeks'**
+  String get logReportedCount;
+
+  /// No description provided for @logDayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 day} other{{count} days}}'**
+  String logDayCount(int count);
+
+  /// No description provided for @logAffectedDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days with drowsiness in the past two weeks'**
+  String get logAffectedDays;
+
+  /// No description provided for @logWeekEpisodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Drowsiness episodes this week'**
+  String get logWeekEpisodes;
+
+  /// No description provided for @logPatterns.
+  ///
+  /// In en, this message translates to:
+  /// **'Patterns'**
+  String get logPatterns;
+
+  /// No description provided for @logSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry saved'**
+  String get logSaved;
+
+  /// No description provided for @logReportedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone noticed'**
+  String get logReportedAction;
+
+  /// No description provided for @logDrowsinessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap below when someone tells you that you dozed off. You can record episodes the app did not detect.'**
+  String get logDrowsinessHint;
+
+  /// No description provided for @logDrowsiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a drowsiness episode'**
+  String get logDrowsiness;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
+
+  /// No description provided for @napEasterEggBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve napped for more than 30 minutes today.\n\nI’m Kuiya, an imaginary animal Hitoshi Matsumoto made up on the Japanese quiz show Gaki no Tsukai. I have a tail, dislike the number nine, and have no other special talents.\n\nSleeping only 30 minutes a day is a challenge for a rare group with unusual sleep traits. It isn’t something most people can safely copy.\n\nUse this app for short naps that help you wake up. Give yourself enough time to sleep at night, too.'**
+  String get napEasterEggBody;
+
+  /// No description provided for @napEasterEggTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'🦄 A note from Kuiya'**
+  String get napEasterEggTitle;
+
+  /// No description provided for @napAnimalReveal.
+  ///
+  /// In en, this message translates to:
+  /// **'{emoji} {animal} is here! {message}'**
+  String napAnimalReveal(String emoji, String animal, String message);
+
+  /// No description provided for @napGenericMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Well rested? Good to see you.'**
+  String get napGenericMessage;
+
+  /// No description provided for @napGenericAnimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleepy friend'**
+  String get napGenericAnimal;
+
+  /// No description provided for @napKoalaMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You might feel a little groggy.'**
+  String get napKoalaMessage;
+
+  /// No description provided for @napKoala.
+  ///
+  /// In en, this message translates to:
+  /// **'Koala'**
+  String get napKoala;
+
+  /// No description provided for @napOtterMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You should feel the benefits soon.'**
+  String get napOtterMessage;
+
+  /// No description provided for @napOtter.
+  ///
+  /// In en, this message translates to:
+  /// **'Otter'**
+  String get napOtter;
+
+  /// No description provided for @napSquirrelMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Just the right length!'**
+  String get napSquirrelMessage;
+
+  /// No description provided for @napSquirrel.
+  ///
+  /// In en, this message translates to:
+  /// **'Squirrel'**
+  String get napSquirrel;
+
+  /// No description provided for @napHamsterMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice little nap!'**
+  String get napHamsterMessage;
+
+  /// No description provided for @napHamster.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamster'**
+  String get napHamster;
+
+  /// No description provided for @napResearchDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'These studies involved small groups of healthy adults, so results vary. Naps cannot replace nighttime sleep. If severe daytime sleepiness persists, talk to a healthcare professional. A condition such as sleep apnea may need treatment.'**
+  String get napResearchDisclaimer;
+
+  /// No description provided for @napLongBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep inertia temporarily slows judgment and reaction after waking. It tends to be stronger when you wake from deeper sleep. Keeping a workday nap short helps avoid that grogginess.'**
+  String get napLongBody;
+
+  /// No description provided for @napLongTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Longer naps can leave you groggy'**
+  String get napLongTitle;
+
+  /// No description provided for @napTenBestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A study compared 5-, 10-, 20- and 30-minute naps in the same participants. Only the 10-minute nap immediately improved sleepiness, fatigue and cognitive performance, with benefits lasting up to 155 minutes. Five minutes provided little benefit. Benefits from 20 minutes took about 35 minutes to appear, and 30 minutes temporarily impaired performance after waking (sleep inertia).'**
+  String get napTenBestBody;
+
+  /// No description provided for @napTenBestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten minutes gave the best results'**
+  String get napTenBestTitle;
+
+  /// No description provided for @napResearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Research behind the timer'**
+  String get napResearch;
+
+  /// No description provided for @recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get recommended;
+
+  /// No description provided for @napStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start nap'**
+  String get napStart;
+
+  /// No description provided for @napLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Nap length'**
+  String get napLength;
+
+  /// No description provided for @timeRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Time remaining'**
+  String get timeRemaining;
+
+  /// No description provided for @napWakeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to wake up'**
+  String get napWakeTime;
+
+  /// No description provided for @napPowerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Research suggests that a short nap can improve daytime alertness and performance more than trying to push through sleepiness.'**
+  String get napPowerHint;
+
+  /// No description provided for @napPowerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Power nap timer'**
+  String get napPowerTitle;
+
+  /// No description provided for @napThirtyEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'May cause grogginess'**
+  String get napThirtyEvidence;
+
+  /// No description provided for @napTwentyEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefits after about 35 minutes'**
+  String get napTwentyEvidence;
+
+  /// No description provided for @napTenEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Benefits start immediately'**
+  String get napTenEvidence;
+
+  /// No description provided for @napFiveEvidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Very little benefit'**
+  String get napFiveEvidence;
+
+  /// No description provided for @sleepWeeklyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day average: {duration} ({days})'**
+  String sleepWeeklyAverage(String duration, String days);
+
+  /// No description provided for @saveEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Save entry'**
+  String get saveEntry;
+
+  /// No description provided for @sleepWakeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up time'**
+  String get sleepWakeTime;
+
+  /// No description provided for @bedtimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If bedtime is later than wake-up time, we count it as the previous night.'**
+  String get bedtimeHint;
+
+  /// No description provided for @bedtime.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedtime'**
+  String get bedtime;
+
+  /// No description provided for @wakeDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up date'**
+  String get wakeDate;
+
+  /// No description provided for @sleepTimeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Record when you went to bed and when you woke up. Looking back can help you see if you may be getting too little sleep. This diary does not provide a diagnosis.'**
+  String get sleepTimeHint;
+
+  /// No description provided for @sleepTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep duration'**
+  String get sleepTimeTitle;
+
+  /// No description provided for @sleepDurationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String sleepDurationHours(String hours);
+
+  /// No description provided for @sleepTimeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the bedtime and wake-up time.'**
+  String get sleepTimeInvalid;
+
+  /// No description provided for @sleepTimeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry saved. {duration}'**
+  String sleepTimeSaved(String duration);
+
+  /// No description provided for @skinSakuraHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft pinks inspired by a spring afternoon.'**
+  String get skinSakuraHint;
+
+  /// No description provided for @skinSakura.
+  ///
+  /// In en, this message translates to:
+  /// **'Cherry blossom'**
+  String get skinSakura;
+
+  /// No description provided for @skinForestHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet forest retreat with soft greens.'**
+  String get skinForestHint;
+
+  /// No description provided for @skinForest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get skinForest;
+
+  /// No description provided for @skinMidnightHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A late-night desk with deep purple tones.'**
+  String get skinMidnightHint;
+
+  /// No description provided for @skinMidnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight'**
+  String get skinMidnight;
+
+  /// No description provided for @skinPaperHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The default theme with a calm paper-and-ink palette.'**
+  String get skinPaperHint;
+
+  /// No description provided for @skinPaper.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper'**
+  String get skinPaper;
+
+  /// No description provided for @conditionRestlessLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'Restless legs syndrome'**
+  String get conditionRestlessLegs;
+
+  /// No description provided for @symptomRestlessLegsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your legs may feel uncomfortable while resting and feel better when you move them.'**
+  String get symptomRestlessLegsHint;
+
+  /// No description provided for @symptomRestlessLegs.
+  ///
+  /// In en, this message translates to:
+  /// **'An urge to move my legs keeps me from falling asleep'**
+  String get symptomRestlessLegs;
+
+  /// No description provided for @conditionAnemia.
+  ///
+  /// In en, this message translates to:
+  /// **'Anemia'**
+  String get conditionAnemia;
+
+  /// No description provided for @conditionHypothyroidism.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypothyroidism'**
+  String get conditionHypothyroidism;
+
+  /// No description provided for @symptomFatigueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Metabolic or blood-related conditions can sometimes explain these symptoms.'**
+  String get symptomFatigueHint;
+
+  /// No description provided for @symptomFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel tired despite enough sleep, feel unusually cold or notice swelling'**
+  String get symptomFatigue;
+
+  /// No description provided for @conditionDiabetes.
+  ///
+  /// In en, this message translates to:
+  /// **'Diabetes'**
+  String get conditionDiabetes;
+
+  /// No description provided for @symptomThirstHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These general symptoms can occur alongside drowsiness.'**
+  String get symptomThirstHint;
+
+  /// No description provided for @symptomThirst.
+  ///
+  /// In en, this message translates to:
+  /// **'I am very thirsty, urinate frequently or have lost weight'**
+  String get symptomThirst;
+
+  /// No description provided for @conditionHypersomnia.
+  ///
+  /// In en, this message translates to:
+  /// **'Idiopathic hypersomnia'**
+  String get conditionHypersomnia;
+
+  /// No description provided for @conditionNarcolepsy.
+  ///
+  /// In en, this message translates to:
+  /// **'Narcolepsy'**
+  String get conditionNarcolepsy;
+
+  /// No description provided for @symptomSleepAttackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You may fall asleep in situations where you would normally stay awake, such as talking or eating.'**
+  String get symptomSleepAttackHint;
+
+  /// No description provided for @symptomSleepAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'I suddenly get overwhelmingly sleepy'**
+  String get symptomSleepAttack;
+
+  /// No description provided for @symptomSleepParalysisHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You may be conscious but unable to move, or see or hear things that are not there.'**
+  String get symptomSleepParalysisHint;
+
+  /// No description provided for @symptomSleepParalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'I have sleep paralysis or hallucinations while falling asleep or waking up'**
+  String get symptomSleepParalysis;
+
+  /// No description provided for @symptomCataplexyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your knees may buckle or your jaw may go slack with a strong emotion. This is called cataplexy.'**
+  String get symptomCataplexyHint;
+
+  /// No description provided for @symptomCataplexy.
+  ///
+  /// In en, this message translates to:
+  /// **'My muscles go weak when I laugh or get startled'**
+  String get symptomCataplexy;
+
+  /// No description provided for @conditionSleepApnea.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep apnea'**
+  String get conditionSleepApnea;
+
+  /// No description provided for @symptomMorningHeadacheHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This can happen when breathing is shallow during the night.'**
+  String get symptomMorningHeadacheHint;
+
+  /// No description provided for @symptomMorningHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'I wake up with a headache or a dry mouth'**
+  String get symptomMorningHeadache;
+
+  /// No description provided for @symptomSnoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What someone at home notices can be important. Tell your healthcare professional during the appointment.'**
+  String get symptomSnoreHint;
+
+  /// No description provided for @symptomSnore.
+  ///
+  /// In en, this message translates to:
+  /// **'I have been told that I snore loudly or stop breathing during sleep'**
+  String get symptomSnore;
+
+  /// No description provided for @symptomSeekCare.
+  ///
+  /// In en, this message translates to:
+  /// **'Seek medical advice promptly'**
+  String get symptomSeekCare;
+
+  /// No description provided for @symptomDrivingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drowsy driving can be life-threatening. Avoid driving until you know what is causing the drowsiness.'**
+  String get symptomDrivingHint;
+
+  /// No description provided for @symptomDriving.
+  ///
+  /// In en, this message translates to:
+  /// **'I have felt drowsy or had a close call while driving'**
+  String get symptomDriving;
+
+  /// No description provided for @hydrationReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for a sip of water.'**
+  String get hydrationReminderBody;
+
+  /// No description provided for @pomodoroBreakEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your next work session.'**
+  String get pomodoroBreakEndedBody;
+
+  /// No description provided for @pomodoroWorkEndedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break.'**
+  String get pomodoroWorkEndedBody;
+
+  /// No description provided for @pomodoroBreakEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Break time is over'**
+  String get pomodoroBreakEndedTitle;
+
+  /// No description provided for @pomodoroWorkEndedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Work time is over'**
+  String get pomodoroWorkEndedTitle;
+
+  /// No description provided for @logPlannedNap.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned nap'**
+  String get logPlannedNap;
+
+  /// No description provided for @logReported.
+  ///
+  /// In en, this message translates to:
+  /// **'Noticed by someone else'**
+  String get logReported;
+
+  /// No description provided for @logDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected by the app'**
+  String get logDetected;
+
+  /// No description provided for @cameraStreamStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera input stopped'**
+  String get cameraStreamStopped;
+
+  /// No description provided for @debugNotificationTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification test (dart-define)'**
+  String get debugNotificationTest;
+
+  /// No description provided for @settingsRearFlashHint.
+  ///
+  /// In en, this message translates to:
+  /// **' The flashlight can also flash during an alarm.'**
+  String get settingsRearFlashHint;
+
+  /// No description provided for @hydrationTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **' tomorrow'**
+  String get hydrationTomorrow;
+
+  /// No description provided for @supportShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Drowsiness Guard: camera-based drowsiness alerts and a nap timer. Try the English Web app and keep the page visible while using it.'**
+  String get supportShareText;
+
+  /// No description provided for @loggedEyeClosure.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyelid movement'**
+  String get loggedEyeClosure;
+
+  /// No description provided for @loggedHeadTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Head tilt'**
+  String get loggedHeadTilt;
+
+  /// No description provided for @loggedBreathing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep-like breathing'**
+  String get loggedBreathing;
+
+  /// No description provided for @logEventWithDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {detail}'**
+  String logEventWithDetail(String label, String detail);
+
+  /// No description provided for @readoutEyes.
+  ///
+  /// In en, this message translates to:
+  /// **'Eyes'**
+  String get readoutEyes;
+
+  /// No description provided for @readoutClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get readoutClosed;
+
+  /// No description provided for @readoutFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face'**
+  String get readoutFace;
+
+  /// No description provided for @readoutAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get readoutAlerts;
+
+  /// No description provided for @dashcamRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get dashcamRecording;
 }
 
 class _AppLocalizationsDelegate

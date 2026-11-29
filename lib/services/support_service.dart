@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
+import '../l10n/app_language.dart';
 
 /// ☕ Support / word-of-mouth actions, ported from the nanimonjya app's
 /// top screen so this app has the same set: share, X, review, coffee.
@@ -13,12 +16,18 @@ class SupportService {
   static const storeUrl =
       'https://play.google.com/store/apps/details?id=$packageName';
 
-  static String shareMessage(String languageCode) => languageCode == 'ja'
-      ? '机で使える、カメラでまぶたを見守る「居眠りガード」。仮眠タイマーも使えます。\n$storeUrl'
-      : 'Drowsiness Guard: camera-based drowsiness alerts and a nap timer. Try the English Web app; keep the page visible while using it.\nhttps://inemuri.toriumis.com/en/';
+  static String shareMessage(String languageCode) => _localizedShare(
+    lookupAppLocalizations(AppLanguage.resolve([Locale(languageCode)])),
+  );
 
-  static String get _shareMessage =>
-      shareMessage(PlatformDispatcher.instance.locale.languageCode);
+  static String _localizedShare(AppLocalizations l10n) {
+    final url = l10n.localeName == 'ja'
+        ? storeUrl
+        : 'https://inemuri.toriumis.com/en/';
+    return '${l10n.supportShareText}\n$url';
+  }
+
+  static String get _shareMessage => _localizedShare(AppLanguage.current);
 
   /// A review ask that survives Google's quota. `requestReview()` silently
   /// shows nothing when the quota is used up and still reports success, so

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '../l10n/app_language.dart';
 
 import '../services/breathing_detector.dart';
 import '../theme/app_theme.dart';
@@ -27,10 +28,13 @@ class _BreathingCardState extends State<BreathingCard> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('寝息センサー（マイク）', style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              context.l10n.breathingSensorTitle,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 2),
             Text(
-              '静かで規則的な呼吸音が続いたら検知します。カメラと併用可。',
+              context.l10n.breathingSensorHint,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             const SizedBox(height: 16),
@@ -38,7 +42,7 @@ class _BreathingCardState extends State<BreathingCard> {
               children: [
                 Expanded(
                   child: Text(
-                    '音量レベル',
+                    context.l10n.breathingVolume,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
@@ -68,13 +72,13 @@ class _BreathingCardState extends State<BreathingCard> {
               children: [
                 Expanded(
                   child: Text(
-                    '規則的な呼吸を検知している時間',
+                    context.l10n.breathingRegularFor,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ),
                 Text(
-                  '${breathing.regularFor.inSeconds}秒',
+                  context.l10n.durationSeconds(breathing.regularFor.inSeconds),
                   style: const TextStyle(
                     fontFamily: 'monospace',
                     fontWeight: FontWeight.bold,
@@ -84,10 +88,10 @@ class _BreathingCardState extends State<BreathingCard> {
             ),
             const SizedBox(height: 16),
             _ChipThresholdPicker(
-              title: '何秒続いたら起こす？',
+              title: context.l10n.breathingThreshold,
               options: const [15, 20, 30, 45],
               value: thresholdSeconds,
-              suffix: '秒',
+              suffix: context.l10n.secondUnit,
               color: c.accentAlert,
               onChanged: (v) {
                 setState(() => thresholdSeconds = v);
@@ -117,8 +121,8 @@ class _BreathingCardState extends State<BreathingCard> {
                           },
                     child: Text(
                       breathing.state == MicState.starting
-                          ? '起動中…'
-                          : 'マイク検知を開始',
+                          ? context.l10n.micStarting
+                          : context.l10n.breathingStart,
                     ),
                   ),
                 ),
@@ -134,7 +138,7 @@ class _BreathingCardState extends State<BreathingCard> {
                     onPressed: breathing.state == MicState.listening
                         ? breathing.stop
                         : null,
-                    child: const Text('停止'),
+                    child: Text(context.l10n.stop),
                   ),
                 ),
               ],
@@ -146,7 +150,7 @@ class _BreathingCardState extends State<BreathingCard> {
             if (breathing.state == MicState.denied) ...[
               const SizedBox(height: 12),
               Text(
-                'マイクを起動できませんでした。設定でマイク権限を許可してください。',
+                context.l10n.breathingPermissionHint,
                 style: Theme.of(
                   context,
                 ).textTheme.bodyMedium?.copyWith(color: c.accentAlert),

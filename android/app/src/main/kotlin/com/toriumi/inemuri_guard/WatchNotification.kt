@@ -15,19 +15,17 @@ internal object WatchNotification {
     fun start(service: Service, id: Int, text: String, type: Int) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = service.getSystemService(NotificationManager::class.java)
-            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-                val channel = NotificationChannel(
-                    CHANNEL_ID,
-                    service.getString(R.string.monitor_channel),
-                    NotificationManager.IMPORTANCE_LOW
-                ).apply {
-                    description = service.getString(R.string.monitor_description)
-                    setShowBadge(false)
-                    enableVibration(false)
-                    setSound(null, null)
-                }
-                manager.createNotificationChannel(channel)
+            val channel = NotificationChannel(
+                CHANNEL_ID,
+                service.getString(R.string.monitor_channel),
+                NotificationManager.IMPORTANCE_LOW
+            ).apply {
+                description = service.getString(R.string.monitor_description)
+                setShowBadge(false)
+                enableVibration(false)
+                setSound(null, null)
             }
+            manager.createNotificationChannel(channel)
         }
         ServiceCompat.startForeground(service, id, notification(service, text), type)
     }
