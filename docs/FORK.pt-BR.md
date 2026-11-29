@@ -35,7 +35,7 @@ emergência e os serviços externos do projeto original.
 
 ## APK
 
-Versão: `1.9.2+16`. Tag: `v1.9.2`.
+Versão: `1.9.3+17`. Tag: `v1.9.3`.
 Identificador Android: `io.github.victorcomando.inemuri_guard`.
 Pode coexistir com o original, com configurações próprias.
 
